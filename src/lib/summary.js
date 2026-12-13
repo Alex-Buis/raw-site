@@ -38,7 +38,8 @@ export function summarize({ members = [], chars: charDocs = [], raid = [], pvp =
     pvpPlayers: pvpChars.filter((c) => c.days.some((d) => d.some(Boolean))).length,
     next,
     ludra: (stats && stats.ludra) || 0,
-    classes: classCounts(charDocs, tg)
+    classes: classCounts(charDocs, tg),
+    maxLevel: maxLevelCount(charDocs)
   };
 }
 
@@ -49,4 +50,11 @@ export function classCounts(charDocs = [], targets = null) {
   const counts = {};
   list.forEach((c) => { counts[c.cls] = (counts[c.cls] || 0) + 1; });
   return CLASSES.map((c) => ({ name: c.name, count: counts[c.name] || 0, target: tg[c.name] ?? 0 }));
+}
+
+/** Nombre de persos au niveau max (45), d'après le niveau enregistré ou la liste de Légion. */
+export function maxLevelCount(charDocs = []) {
+  const lvl = Object.fromEntries(ROSTER.map((r) => [r.name.toLowerCase(), r.lvl]));
+  const list = charDocs.length ? charDocs : ROSTER;
+  return list.filter((c) => (+c.lvl || lvl[(c.name || '').toLowerCase()] || 0) >= 45).length;
 }

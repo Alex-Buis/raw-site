@@ -100,7 +100,11 @@ export default function Home() {
     if (s.fullNights > 0) list.push({ value: s.fullNights, label: pl(s.fullNights, 'soir à 2 groupes cette semaine', 'soirs à 2 groupes cette semaine'), sub: s.pvpPlayers > 0 ? s.pvpPlayers + pl(s.pvpPlayers, ' joueur inscrit en PvP', ' joueurs inscrits en PvP') : 'Raid à 10 possible', color: '#C4B5FD' });
     if (+s.ludra > 0) list.push({ value: s.ludra, label: pl(+s.ludra, 'fois Ludra vaincu', 'fois Ludra vaincu'), sub: "depuis l'ouverture du sanctuaire", color: '#C4B5FD' });
     list.push({ value: present.length + '/' + s.classes.length, label: 'classes représentées', sub: absent.length ? 'On cherche : ' + absent.join(', ') : 'Toutes les classes sont là', color: '#C4B5FD' });
-    list.push({ value: s.classes.length, label: 'classes jouables', sub: 'Brawler compris', color: '#C4B5FD' });
+    const by = Object.fromEntries(s.classes.map((c) => [c.name, c.count]));
+    const dps = persos - (by.Templar || 0) - (by.Chanter || 0) - (by.Cleric || 0);
+    const teams = Math.min(by.Templar || 0, by.Chanter || 0, by.Cleric || 0, Math.floor(dps / 2));
+    if (teams > 0) list.push({ value: teams, label: pl(teams, 'groupe de 5 possible', 'groupes de 5 possibles'), sub: "d'après les classes de la Légion", color: '#C4B5FD' });
+    if (s.maxLevel > 0) list.push({ value: s.maxLevel, label: pl(s.maxLevel, 'perso niveau 45', 'persos niveau 45'), sub: 'niveau max', color: '#4ADE80' });
     v.stats = list.slice(0, 3);
     // Effectif : profils inscrits, ou persos de la Légion tant que tout le monde ne s'est pas inscrit.
     if (typeof s.memberCount === 'number' && persos > s.memberCount) v.memberCount = persos;
