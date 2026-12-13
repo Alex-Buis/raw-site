@@ -275,12 +275,12 @@ export default function ViewLiens({ v }) {
                 </span>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://vgtimes.com/guides/173396-builds-pour-les-8-classes-daion-2.html" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-aede-aion-2/" target="_blank" rel="noopener">
                   Builds PvE et PvP ↗
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://metabot.gg/en/aion-2/guides/stigma-guide" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-aede-aion-2/#les-stigmas" target="_blank" rel="noopener">
                   Stigmas ↗
                 </a>
               </td>
@@ -298,12 +298,12 @@ export default function ViewLiens({ v }) {
                 </span>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://vgtimes.com/guides/173396-builds-pour-les-8-classes-daion-2.html" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-cleric-aion-2/" target="_blank" rel="noopener">
                   Builds PvE et PvP ↗
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://metabot.gg/en/aion-2/guides/stigma-guide" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-cleric-aion-2/#les-stigmas" target="_blank" rel="noopener">
                   Stigmas ↗
                 </a>
               </td>
@@ -344,12 +344,12 @@ export default function ViewLiens({ v }) {
                 </span>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://vgtimes.com/guides/173396-builds-pour-les-8-classes-daion-2.html" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-assassin-aion-2/" target="_blank" rel="noopener">
                   Builds PvE et PvP ↗
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://metabot.gg/en/aion-2/guides/stigma-guide" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-assassin-aion-2/#les-stigmas" target="_blank" rel="noopener">
                   Stigmas ↗
                 </a>
               </td>
@@ -367,12 +367,12 @@ export default function ViewLiens({ v }) {
                 </span>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://vgtimes.com/guides/173396-builds-pour-les-8-classes-daion-2.html" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-ranger-aion-2/" target="_blank" rel="noopener">
                   Builds PvE et PvP ↗
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://metabot.gg/en/aion-2/guides/stigma-guide" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-ranger-aion-2/#les-stigmas" target="_blank" rel="noopener">
                   Stigmas ↗
                 </a>
               </td>
@@ -413,12 +413,12 @@ export default function ViewLiens({ v }) {
                 </span>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://vgtimes.com/guides/173396-builds-pour-les-8-classes-daion-2.html" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-spirit-master-aion-2/" target="_blank" rel="noopener">
                   Builds PvE et PvP ↗
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31" }}>
-                <a href="https://metabot.gg/en/aion-2/guides/stigma-guide" target="_blank" rel="noopener">
+                <a href="https://guidemmo.com/guide-spirit-master-aion-2/#les-stigmas" target="_blank" rel="noopener">
                   Stigmas ↗
                 </a>
               </td>
