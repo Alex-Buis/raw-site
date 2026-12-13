@@ -39,7 +39,8 @@ export function summarize({ members = [], chars: charDocs = [], raid = [], pvp =
     next,
     ludra: (stats && stats.ludra) || 0,
     classes: classCounts(charDocs, tg),
-    maxLevel: maxLevelCount(charDocs)
+    maxLevel: maxLevelCount(charDocs),
+    ...averageCp(charDocs)
   };
 }
 
@@ -57,4 +58,15 @@ export function maxLevelCount(charDocs = []) {
   const lvl = Object.fromEntries(ROSTER.map((r) => [r.name.toLowerCase(), r.lvl]));
   const list = charDocs.length ? charDocs : ROSTER;
   return list.filter((c) => (+c.lvl || lvl[(c.name || '').toLowerCase()] || 0) >= 45).length;
+}
+
+/** CP moyen des persos dont le CP est renseigné (« 48 200 », « 180k »…). */
+export function averageCp(charDocs = []) {
+  const vals = charDocs.map((c) => {
+    const t = String(c.cp || '').toLowerCase().replace(/\s|\u202f/g, '').replace(',', '.');
+    const n = parseFloat(t);
+    if (!isFinite(n) || n <= 0) return 0;
+    return t.endsWith('k') ? n * 1000 : n;
+  }).filter((n) => n > 0);
+  return { cpAvg: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0, cpCount: vals.length };
 }

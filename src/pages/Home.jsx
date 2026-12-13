@@ -104,7 +104,9 @@ export default function Home() {
     const dps = persos - (by.Templar || 0) - (by.Chanter || 0) - (by.Cleric || 0);
     const teams = Math.min(by.Templar || 0, by.Chanter || 0, by.Cleric || 0, Math.floor(dps / 2));
     if (teams > 0) list.push({ value: teams, label: pl(teams, 'groupe de 5 possible', 'groupes de 5 possibles'), sub: "d'après les classes de la Légion", color: '#C4B5FD' });
-    if (s.maxLevel > 0) list.push({ value: s.maxLevel, label: pl(s.maxLevel, 'perso niveau 45', 'persos niveau 45'), sub: 'niveau max', color: '#4ADE80' });
+    const k = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace('.0', '').replace('.', ',') + 'k' : String(n));
+    if (s.cpAvg > 0) list.push({ value: k(s.cpAvg), label: 'CP moyen de la Légion', sub: 'sur ' + s.cpCount + pl(s.cpCount, ' perso renseigné', ' persos renseignés'), color: '#4ADE80' });
+    else if (s.maxLevel > 0) list.push({ value: s.maxLevel, label: pl(s.maxLevel, 'perso niveau 45', 'persos niveau 45'), sub: 'niveau max', color: '#4ADE80' });
     v.stats = list.slice(0, 3);
     // Effectif : profils inscrits, ou persos de la Légion tant que tout le monde ne s'est pas inscrit.
     if (typeof s.memberCount === 'number' && persos > s.memberCount) v.memberCount = persos;
