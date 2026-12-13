@@ -16,7 +16,7 @@ function Profile({ uid, me }) {
     const el = e.currentTarget.elements;
     await put('members/' + uid, {
       cls: el.cls.value, cp: parseCp(el.cp.value) ? formatCp(el.cp.value) : '', ilvl: el.ilvl.value.trim(), bio: el.bio.value.trim().slice(0, 200),
-      build: el.build.value.trim(), stigma: el.stigma.value.trim(), hidden: el.hidden.checked
+      ingame: el.ingame.value.trim().slice(0, 24), build: el.build.value.trim(), stigma: el.stigma.value.trim(), hidden: el.hidden.checked
     });
     setOk(true); setTimeout(() => setOk(false), 2500);
   };
@@ -27,6 +27,7 @@ function Profile({ uid, me }) {
         <Field label="Classe"><Select name="cls" defaultValue={me.cls || ''}>{CLASS_NAMES.map((c) => <option key={c}>{c}</option>)}</Select></Field>
         <Field label="CP"><Input name="cp" defaultValue={parseCp(me.cp) ? formatCp(me.cp) : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
         <Field label="Niveau d'objet"><Input name="ilvl" defaultValue={me.ilvl || ''} placeholder="Ex. 2 600" maxLength={10} /></Field>
+        <Field label="Nom en jeu (fiche shugo.gg)"><Input name="ingame" defaultValue={me.ingame || ''} placeholder="Si différent de ton pseudo Discord" maxLength={24} /></Field>
         <Field label="Lien vers mon build"><Input name="build" type="url" defaultValue={me.build || ''} placeholder="https://…" /></Field>
         <Field label="Lien vers mes Stigmas"><Input name="stigma" type="url" defaultValue={me.stigma || ''} placeholder="https://…" /></Field>
         <Field label="Petite présentation" style={{ gridColumn: '1 / -1' }}><Area name="bio" defaultValue={me.bio || ''} maxLength={200} style={{ minHeight: 70 }} /></Field>

@@ -194,7 +194,7 @@ export default function ViewMembres({ v }) {
                 </svg>
                 Stigmas</Link>)}
               {" "}
-              <a href={"https://shugo.gg/fr/character/global/eu-odar/" + encodeURIComponent(m.name)} target="_blank" rel="noopener" title={"Fiche de " + m.name + " sur shugo.gg (CP et équipement à jour)"} style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "40px", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", color: "#E7E7EA", textDecoration: "none", fontSize: "13px", fontWeight: "600" }}>
+              <a href={"https://shugo.gg/fr/character/global/eu-odar/" + encodeURIComponent(m.game || m.name)} target="_blank" rel="noopener" title={"Fiche de " + (m.game || m.name) + " sur shugo.gg (CP et équipement à jour)"} style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "40px", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", color: "#E7E7EA", textDecoration: "none", fontSize: "13px", fontWeight: "600" }}>
                 Fiche en jeu ↗
               </a>
             </div>
