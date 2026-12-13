@@ -37,7 +37,9 @@ export default async function handler(req, res) {
     const roles = m.roles || [];
     // Chaque variable peut contenir plusieurs ID de rôles séparés par des virgules (ou rester vide).
     const has = (v) => (v || '').split(',').map((x) => x.trim()).filter(Boolean).some((id) => roles.includes(id));
-    const rank = has(env('DISCORD_ROLE_COMMANDER')) ? 'Commandant'
+    // DISCORD_ADMIN_IDS : ID d'utilisateurs Discord qui sont Commandant sur le site seulement.
+    const siteAdmin = env('DISCORD_ADMIN_IDS').split(',').map((x) => x.trim()).includes(m.user.id);
+    const rank = siteAdmin || has(env('DISCORD_ROLE_COMMANDER')) ? 'Commandant'
       : has(env('DISCORD_ROLE_OFFICER')) ? "Officier d'élite" : 'Soldat';
     if (rank === 'Soldat' && !has(env('DISCORD_ROLE_MEMBER'))) return fail('role');
     const name = (m.nick || m.user.global_name || m.user.username || 'Membre').slice(0, 32);
