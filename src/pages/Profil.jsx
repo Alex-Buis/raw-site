@@ -29,7 +29,7 @@ function Profile({ uid, me }) {
         <Field label="Lien vers mes Stigmas"><Input name="stigma" type="url" defaultValue={me.stigma || ''} placeholder="https://…" /></Field>
         <Field label="Petite présentation" style={{ gridColumn: '1 / -1' }}><Area name="bio" defaultValue={me.bio || ''} maxLength={200} style={{ minHeight: 70 }} /></Field>
         <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14, color: '#C4C4CC' }}><input type="checkbox" name="hidden" defaultChecked={!!me.hidden} /> Ne pas m'afficher sur la page publique Membres</label>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><Btn type="submit">Enregistrer</Btn>{ok ? <span style={{ color: '#4ADE80', fontWeight: 600 }}>Enregistré</span> : null}</div>
+        <div><Btn type="submit" aria-live="polite" style={ok ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok ? '✓ Enregistré' : 'Enregistrer'}</Btn></div>
       </form>
     </details>
   );
@@ -49,14 +49,11 @@ function MyChars({ chars }) {
       <h2 style={{ margin: 0, fontSize: 20 }}>Mes persos</h2>
       <p style={{ margin: 0, color: '#A1A1AA', fontSize: 14 }}>Le CP et le mode s'affichent sur le planning raid. Mode « Aucun » : le perso n'apparaît pas dans les groupes de raid.</p>
       {chars.map((c) => (
-        <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end', paddingBottom: 20, borderBottom: '1px solid #2A2A31' }}>
+        <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end', paddingBottom: 14, borderBottom: '1px solid #2A2A31' }}>
           <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
           <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={c.cp && c.cp !== '—' ? c.cp : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
           <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
-          <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
-            <Btn type="submit">Enregistrer</Btn>
-            <span role="status" style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: 4, textAlign: 'center', fontSize: 13, color: '#4ADE80', fontWeight: 600, opacity: ok === c.id ? 1 : 0, transition: 'opacity .2s' }}>Enregistré</span>
-          </div>
+          <Btn type="submit" aria-live="polite" style={ok === c.id ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok === c.id ? '✓ Enregistré' : 'Enregistrer'}</Btn>
         </form>
       ))}
     </div>
