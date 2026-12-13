@@ -98,10 +98,11 @@ export default function Home() {
     if (s.tonight > 0) list.push({ value: s.tonight, label: pl(s.tonight, 'joueur dispo ce soir', 'joueurs dispo ce soir'), sub: s.tonightGroups > 0 ? s.tonightGroups + pl(s.tonightGroups, ' groupe complet possible', ' groupes complets possibles') : 'Pas encore de groupe complet', color: '#4ADE80' });
     if (s.fullNights > 0) list.push({ value: s.fullNights, label: pl(s.fullNights, 'soir à 2 groupes cette semaine', 'soirs à 2 groupes cette semaine'), sub: s.pvpPlayers > 0 ? s.pvpPlayers + pl(s.pvpPlayers, ' joueur inscrit en PvP', ' joueurs inscrits en PvP') : 'Raid à 10 possible', color: '#C4B5FD' });
     if (+s.ludra > 0) list.push({ value: s.ludra, label: pl(+s.ludra, 'fois Ludra vaincu', 'fois Ludra vaincu'), sub: "depuis l'ouverture du sanctuaire", color: '#C4B5FD' });
-    if (persos > 0) list.push({ value: persos, label: 'persos dans la Légion', sub: 'Asmodiens · serveur Odar', color: '#4ADE80' });
     list.push({ value: present.length + '/' + s.classes.length, label: 'classes représentées', sub: absent.length ? 'On cherche : ' + absent.join(', ') : 'Toutes les classes sont là', color: '#C4B5FD' });
     list.push({ value: s.classes.length, label: 'classes jouables', sub: 'Brawler compris', color: '#C4B5FD' });
     v.stats = list.slice(0, 3);
+    // Effectif : profils inscrits, ou persos de la Légion tant que tout le monde ne s'est pas inscrit.
+    if (typeof s.memberCount === 'number' && persos > s.memberCount) v.memberCount = persos;
   }
   v.memberCount = s.memberCount;
 
