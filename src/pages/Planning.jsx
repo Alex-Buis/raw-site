@@ -58,7 +58,10 @@ export function buildGrid(P, ed, paint, setPaint) {
 }
 
 export function buildRows(P, ed, setEdit, dim) {
-  return P.chars.map((c) => {
+  // Ordre : actifs (les miens d'abord), puis grisés (mode « Aucun » ou hors du mode choisi), puis à réclamer.
+  const group = (c) => (c.owner === 'import' ? 3 : dim(c) ? 2 : P.user && c.owner === P.user.uid ? 0 : 1);
+  const list = [...P.chars].sort((a, b) => group(a) - group(b) || a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+  return list.map((c) => {
     const role = roleOf(c.cls);
     const editing = ed && c.id === ed.id;
     return {
