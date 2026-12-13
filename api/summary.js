@@ -23,6 +23,6 @@ export default async function handler(req, res) {
     res.status(200).json(s);
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: 'indisponible', step, detail: String(e && e.message || e).slice(0, 200) });
+    res.status(500).json({ error: 'indisponible', step });
   }
 }
