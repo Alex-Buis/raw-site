@@ -262,7 +262,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                Korvak
+                Ranga
               </td>
             </tr>
             <tr>
@@ -285,7 +285,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                Miellou
+                Doudou
               </td>
             </tr>
             <tr>
@@ -308,7 +308,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                Kaelys
+                Teddy
               </td>
             </tr>
             <tr>
@@ -331,7 +331,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                Brumelune
+                —
               </td>
             </tr>
             <tr>
@@ -354,7 +354,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                —
+                Maji
               </td>
             </tr>
             <tr>
@@ -377,7 +377,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                —
+                Zahns
               </td>
             </tr>
             <tr>
@@ -400,7 +400,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                —
+                Hervann
               </td>
             </tr>
             <tr>
@@ -423,7 +423,7 @@ export default function ViewLiens({ v }) {
                 </a>
               </td>
               <td style={{ padding: "12px", borderBottom: "1px solid #2A2A31", color: "#C4C4CC" }}>
-                —
+                Tonton
               </td>
             </tr>
             <tr>
