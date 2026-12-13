@@ -1,0 +1,37 @@
+# Tâches automatiques du site RAW.
+# À régler une fois dans GitHub > Settings > Secrets and variables > Actions :
+#   SITE_URL     (ex. https://raw-guilde.vercel.app)
+#   CRON_SECRET  (la même valeur que dans Vercel)
+name: Tâches automatiques
+
+on:
+  schedule:
+    - cron: '5 * * * *'      # toutes les heures : rappel raid, sondages, actus du jeu
+    - cron: '0 22 * * 2'     # mardi 22h UTC (23h à Paris en hiver) : sauvegarde
+  workflow_dispatch:
+
+jobs:
+  taches:
+    if: github.event.schedule != '0 22 * * 2'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lancer les tâches
+        run: |
+          if [ -z "${{ secrets.SITE_URL }}" ]; then echo "SITE_URL pas encore réglé"; exit 0; fi
+          curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/cron"
+
+  sauvegarde:
+    if: github.event.schedule == '0 22 * * 2' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Télécharger la sauvegarde
+        run: |
+          if [ -z "${{ secrets.SITE_URL }}" ]; then echo "SITE_URL pas encore réglé"; exit 0; fi
+          curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/backup" -o sauvegarde.json
+      - name: Garder 8 semaines
+        uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-${{ github.run_id }}
+          path: sauvegarde.json
+          retention-days: 56
+          if-no-files-found: ignore

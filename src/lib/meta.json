@@ -1,0 +1,87 @@
+{
+ "404": {
+  "title": "RAW · Page introuvable",
+  "description": "Page introuvable.",
+  "robots": "noindex"
+ },
+ "Actus": {
+  "title": "RAW · Actus",
+  "description": "Les actus de la guilde RAW et du jeu Aion 2.",
+  "robots": "index, follow"
+ },
+ "CGU": {
+  "title": "RAW · Conditions d'utilisation",
+  "description": "Conditions d'utilisation du site de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Calendrier": {
+  "title": "RAW · Calendrier",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Confidentialite": {
+  "title": "RAW · Confidentialité",
+  "description": "Ce que RAW garde comme données et pourquoi.",
+  "robots": "noindex"
+ },
+ "Connexion": {
+  "title": "RAW · Connexion",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Galerie": {
+  "title": "RAW · Galerie",
+  "description": "Les moments de la guilde RAW en images.",
+  "robots": "index, follow"
+ },
+ "Liens": {
+  "title": "RAW · Liens utiles",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "MaSemaine": {
+  "title": "RAW · Ma semaine",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Main": {
+  "title": "RAW · Accueil",
+  "description": "RAW, petite guilde Asmodienne PvE et PvP d'Aion 2 sur Odar. Raids Ludra, expéditions et soirées PvP. Recrutement ouvert.",
+  "robots": "index, follow"
+ },
+ "Membres": {
+  "title": "RAW · Membres",
+  "description": "Les membres de la guilde RAW : classes, rangs et builds.",
+  "robots": "index, follow"
+ },
+ "Officiers": {
+  "title": "RAW · Recrues et Légion",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Planning": {
+  "title": "RAW · Planning de raid",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "PvP": {
+  "title": "RAW · Planning PvP",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Raids": {
+  "title": "RAW · Compos et strats",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ },
+ "Recrutement": {
+  "title": "RAW · Recrutement",
+  "description": "Rejoindre RAW : classes recherchées et formulaire de candidature.",
+  "robots": "index, follow"
+ },
+ "Sondages": {
+  "title": "RAW · Sondages",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
+ }
+}

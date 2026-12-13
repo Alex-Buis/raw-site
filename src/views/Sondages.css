@@ -1,0 +1,7 @@
+.livedot2{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:live2 2s infinite}
+@keyframes live2{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@keyframes toastA{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:.35}}
+@keyframes toastB{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:.35}}
+@keyframes bumpA{0%{transform:scale(1)}35%{transform:scale(1.5);color:#4ADE80}100%{transform:scale(1)}}
+@keyframes bumpB{0%{transform:scale(1)}35%{transform:scale(1.5);color:#4ADE80}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.livedot2{animation:none}}

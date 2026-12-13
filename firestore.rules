@@ -1,0 +1,77 @@
+rules_version = '2';
+// Règles de sécurité de la base RAW : à coller dans la console Firebase > Firestore > Règles.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function rank() { return signed() && ('rank' in request.auth.token) ? request.auth.token.rank : ''; }
+    function member() { return rank() in ['Soldat', "Officier d'élite", 'Commandant']; }
+    function officer() { return rank() in ["Officier d'élite", 'Commandant']; }
+    function commander() { return rank() == 'Commandant'; }
+    function me(uid) { return signed() && request.auth.uid == uid; }
+    function ownsChar(id) {
+      return exists(/databases/$(database)/documents/chars/$(id))
+        && get(/databases/$(database)/documents/chars/$(id)).data.owner == request.auth.uid;
+    }
+
+    // Profils : lus par les membres (la liste publique passe par le serveur, sans les profils masqués)
+    match /members/{uid} {
+      allow read: if member();
+      allow update: if (me(uid) && member()
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['name', 'rank', 'joined', 'since']))
+                    || officer();
+      allow delete: if me(uid) || commander();
+      allow create: if commander();
+    }
+
+    // Personnages du planning
+    match /chars/{id} {
+      allow read: if member();
+      allow create: if member() && request.resource.data.owner == request.auth.uid;
+      allow update: if member() && (
+        (resource.data.owner == request.auth.uid && request.resource.data.owner == request.auth.uid)
+        || (resource.data.owner == 'import' && request.resource.data.owner == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['owner']))
+        || officer());
+      allow delete: if member() && (resource.data.owner == request.auth.uid || officer());
+    }
+
+    // Dispos de la semaine (raid, pvp) et absences
+    match /planning/{week}/{kind}/{id} {
+      allow read: if member();
+      allow write: if member() && (officer()
+        || (kind == 'absent' && id == request.auth.uid)
+        || (kind in ['raid', 'pvp'] && ownsChar(id)));
+    }
+
+    match /settings/{id} {
+      allow read: if member() || id in ['targets', 'stats'];
+      allow write: if officer();
+    }
+    match /posts/{id} {
+      allow read: if true;
+      allow write: if officer();
+    }
+    match /events/{id} {
+      allow read: if member();
+      allow write: if officer();
+    }
+    match /compos/{id} {
+      allow read: if member();
+      allow write: if officer();
+    }
+    match /polls/{id} {
+      allow read: if member();
+      allow write: if officer();
+      match /votes/{uid} {
+        allow read: if member();
+        allow write: if member() && me(uid)
+          && get(/databases/$(database)/documents/polls/$(id)).data.open == true;
+      }
+    }
+    // Candidatures : créées uniquement par le serveur, lues et suivies par les officiers
+    match /applications/{id} {
+      allow read, update, delete: if officer();
+    }
+    // Le reste (comptes Discord, limites anti-spam) n'est accessible qu'au serveur
+  }
+}
