@@ -2,6 +2,7 @@ import { useState } from 'react';
 import View from '../views/Membres.view.jsx';
 import { usePublicMembers } from '../lib/db.js';
 import { ROLE_COLORS, roleOf } from '../lib/classes.js';
+import { formatCp } from '../lib/cp.js';
 import { RANKS, useAuth } from '../lib/auth.jsx';
 
 const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; ' + (on ? 'border: 1px solid #A78BFA; background: #A78BFA; color: #0E0E11' : 'border: 1px solid #3C3C45; background: transparent; color: #E7E7EA');
@@ -30,7 +31,7 @@ export default function Membres() {
       const role = roleOf(m.cls);
       const rc = ROLE_COLORS[role];
       return {
-        ...m, role, bio: m.bio || (m.pending ? 'Pas encore inscrit sur le site : il suffit de se connecter avec Discord et de cliquer « C’est moi » sur son perso dans le planning.' : (m.alts && m.alts.length ? 'Aussi : ' + m.alts.join(', ') : '')), cp: m.cp || '—', ilvl: m.ilvl || '—', since: m.since || '—',
+        ...m, role, bio: m.bio || (m.pending ? 'Pas encore inscrit sur le site : il suffit de se connecter avec Discord et de cliquer « C’est moi » sur son perso dans le planning.' : (m.alts && m.alts.length ? 'Aussi : ' + m.alts.join(', ') : '')), cp: formatCp(m.cp), ilvl: m.ilvl || '—', since: m.since || '—',
         initials: m.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
         avatar: 'width: 56px; height: 56px; flex: 0 0 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; background: ' + rc[0] + '; color: ' + rc[1] + '; border: 2px solid ' + rc[1],
         roleStyle: 'padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: ' + rc[0] + '; color: ' + rc[1],

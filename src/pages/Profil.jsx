@@ -5,6 +5,7 @@ import { add, put, remove, useWatch } from '../lib/db.js';
 import { weekId } from '../lib/week.js';
 import { useAuth } from '../lib/auth.jsx';
 import { CLASS_NAMES } from '../lib/classes.js';
+import { formatCp, parseCp } from '../lib/cp.js';
 import { Area, Btn, Field, Input, S, Select } from '../components/ui.jsx';
 
 function Profile({ uid, me }) {
@@ -14,7 +15,7 @@ function Profile({ uid, me }) {
     e.preventDefault();
     const el = e.currentTarget.elements;
     await put('members/' + uid, {
-      cls: el.cls.value, cp: el.cp.value.trim(), ilvl: el.ilvl.value.trim(), bio: el.bio.value.trim().slice(0, 200),
+      cls: el.cls.value, cp: parseCp(el.cp.value) ? formatCp(el.cp.value) : '', ilvl: el.ilvl.value.trim(), bio: el.bio.value.trim().slice(0, 200),
       build: el.build.value.trim(), stigma: el.stigma.value.trim(), hidden: el.hidden.checked
     });
     setOk(true); setTimeout(() => setOk(false), 2500);
@@ -24,7 +25,7 @@ function Profile({ uid, me }) {
       <summary style={{ cursor: 'pointer', fontWeight: 700, minHeight: 28, display: 'flex', alignItems: 'center' }}>Mon profil sur la page Membres</summary>
       <form onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginTop: 14 }}>
         <Field label="Classe"><Select name="cls" defaultValue={me.cls || ''}>{CLASS_NAMES.map((c) => <option key={c}>{c}</option>)}</Select></Field>
-        <Field label="CP"><Input name="cp" defaultValue={me.cp || ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
+        <Field label="CP"><Input name="cp" defaultValue={parseCp(me.cp) ? formatCp(me.cp) : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
         <Field label="Niveau d'objet"><Input name="ilvl" defaultValue={me.ilvl || ''} placeholder="Ex. 2 600" maxLength={10} /></Field>
         <Field label="Lien vers mon build"><Input name="build" type="url" defaultValue={me.build || ''} placeholder="https://…" /></Field>
         <Field label="Lien vers mes Stigmas"><Input name="stigma" type="url" defaultValue={me.stigma || ''} placeholder="https://…" /></Field>
@@ -49,7 +50,7 @@ function MyChars({ chars }) {
   const save = async (e, c) => {
     e.preventDefault();
     const el = e.currentTarget.elements;
-    await put('chars/' + c.id, { cp: el.cp.value.trim().slice(0, 10) || '—', mode: el.mode.value });
+    await put('chars/' + c.id, { cp: formatCp(el.cp.value), mode: el.mode.value });
     setOk(c.id); setTimeout(() => setOk(''), 2500);
   };
   return (
@@ -59,7 +60,7 @@ function MyChars({ chars }) {
       {chars.map((c) => (
         <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end', paddingBottom: 14, borderBottom: '1px solid #2A2A31' }}>
           <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
-          <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={c.cp && c.cp !== '—' ? c.cp : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
+          <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={parseCp(c.cp) ? formatCp(c.cp) : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
           <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
           <Btn ghost onClick={() => del(c)} style={{ minWidth: 120, borderColor: '#5A3A30', color: '#EE9A78' }}>Supprimer</Btn>
           <Btn type="submit" aria-live="polite" style={ok === c.id ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok === c.id ? '✓ Enregistré' : 'Enregistrer'}</Btn>
@@ -76,7 +77,7 @@ function AddChar({ uid }) {
     const form = e.currentTarget, el = form.elements;
     const name = el.pname.value.trim().slice(0, 24);
     if (!name) return;
-    await add('chars', { owner: uid, name, cls: el.pcls.value, cp: el.pcp.value.trim().slice(0, 10) || '—', mode: el.pmode.value, created: Date.now() });
+    await add('chars', { owner: uid, name, cls: el.pcls.value, cp: formatCp(el.pcp.value), mode: el.pmode.value, created: Date.now() });
     form.reset(); setOk(true); setTimeout(() => setOk(false), 2000);
   };
   return (

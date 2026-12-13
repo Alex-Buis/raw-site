@@ -6,6 +6,7 @@ import { isOfficer } from '../lib/auth.jsx';
 import { usePlanning } from '../lib/usePlanning.js';
 import { inMode, raidDay } from '../lib/planning.js';
 import { DAYS, LONG, SLOTS, fmtH, weekDates, weekStart, weekHeads } from '../lib/week.js';
+import { formatCp } from '../lib/cp.js';
 import { ROLE_COLORS, roleOf } from '../lib/classes.js';
 
 const MODE = { N: 'Normal', H: 'Hard', NH: 'Normal + Hard', '0': 'Aucun (hors raid)' };
@@ -65,7 +66,7 @@ export function buildRows(P, ed, setEdit, dim) {
     const role = roleOf(c.cls);
     const editing = ed && c.id === ed.id;
     return {
-      name: c.name, sub: c.cls + ' · ' + c.cp + ' CP · ' + (MODE[c.mode] || 'Normal + Hard'), role,
+      name: c.name, sub: c.cls + ' · ' + formatCp(c.cp) + ' CP · ' + (MODE[c.mode] || 'Normal + Hard'), role,
       canEdit: P.canEdit(c),
       claim: c.owner === 'import' && P.user ? () => P.updateChar(c, { owner: P.user.uid }) : null,
       roleStyle: 'display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: ' + ROLE_COLORS[role][0] + '; color: ' + ROLE_COLORS[role][1],

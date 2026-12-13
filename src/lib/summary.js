@@ -1,6 +1,7 @@
 // Chiffres publics de l'accueil, calculés à partir du planning (sans exposer qui est dispo).
 import { CLASSES, DEFAULT_TARGETS } from './classes.js';
 import { ROSTER } from './roster.js';
+import { parseCp } from './cp.js';
 import { eveningCount, mergeChars, raidDay } from './planning.js';
 import { LONG, fmtH, todayIndex, weekStart } from './week.js';
 
@@ -62,11 +63,6 @@ export function maxLevelCount(charDocs = []) {
 
 /** CP moyen des persos dont le CP est renseigné (« 48 200 », « 180k »…). */
 export function averageCp(charDocs = []) {
-  const vals = charDocs.map((c) => {
-    const t = String(c.cp || '').toLowerCase().replace(/\s|\u202f/g, '').replace(',', '.');
-    const n = parseFloat(t);
-    if (!isFinite(n) || n <= 0) return 0;
-    return t.endsWith('k') ? n * 1000 : n;
-  }).filter((n) => n > 0);
+  const vals = charDocs.map((c) => parseCp(c.cp)).filter((n) => n > 0);
   return { cpAvg: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0, cpCount: vals.length };
 }
