@@ -13,10 +13,10 @@
     "@fontsource/chakra-petch": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "firebase": "^13.5.0",
+    "firebase-admin": "^13.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7",
-    "firebase-admin": "^14.6.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "latest",
