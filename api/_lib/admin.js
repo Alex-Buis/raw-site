@@ -26,7 +26,7 @@ export async function verify(req) {
 }
 
 export function siteUrl(req) {
-  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '');
+  if (env('SITE_URL')) return env('SITE_URL').replace(/\/$/, '');
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   return 'https://' + host;
 }
@@ -50,3 +50,8 @@ export async function readBody(req) {
 }
 
 export const docs = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+/** Lit une variable d'environnement en retirant espaces et guillemets collés par erreur. */
+export function env(name) {
+  return (process.env[name] || '').trim().replace(/^["']|["']$/g, '').trim();
+}

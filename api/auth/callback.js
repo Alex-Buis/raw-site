@@ -1,6 +1,6 @@
 // Étape 2 : Discord nous renvoie ici. On vérifie le rôle @RAW sur le serveur de la guilde,
 // puis on fabrique un jeton Firebase avec le rang (Soldat, Officier d'élite, Commandant).
-import { admin, siteUrl } from '../_lib/admin.js';
+import { admin, env, siteUrl } from '../_lib/admin.js';
 
 const cookie = (req, name) => {
   const m = (req.headers.cookie || '').match(new RegExp('(?:^|; )' + name + '=([^;]+)'));
@@ -20,13 +20,13 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
-        client_id: process.env.DISCORD_CLIENT_ID, client_secret: process.env.DISCORD_CLIENT_SECRET,
+        client_id: env('DISCORD_CLIENT_ID'), client_secret: env('DISCORD_CLIENT_SECRET'),
         grant_type: 'authorization_code', code, redirect_uri: base + '/api/auth/callback'
       })
     }).then((r) => r.json());
     if (!tok.access_token) return fail('server');
 
-    const r = await fetch('https://discord.com/api/users/@me/guilds/' + process.env.DISCORD_GUILD_ID + '/member', {
+    const r = await fetch('https://discord.com/api/users/@me/guilds/' + env('DISCORD_GUILD_ID') + '/member', {
       headers: { Authorization: 'Bearer ' + tok.access_token }
     });
     if (r.status === 404) return fail('guild');
@@ -35,9 +35,9 @@ export default async function handler(req, res) {
     const roles = m.roles || [];
     // Chaque variable peut contenir plusieurs ID de rôles séparés par des virgules (ou rester vide).
     const has = (v) => (v || '').split(',').map((x) => x.trim()).filter(Boolean).some((id) => roles.includes(id));
-    const rank = has(process.env.DISCORD_ROLE_COMMANDER) ? 'Commandant'
-      : has(process.env.DISCORD_ROLE_OFFICER) ? "Officier d'élite" : 'Soldat';
-    if (rank === 'Soldat' && !has(process.env.DISCORD_ROLE_MEMBER)) return fail('role');
+    const rank = has(env('DISCORD_ROLE_COMMANDER')) ? 'Commandant'
+      : has(env('DISCORD_ROLE_OFFICER')) ? "Officier d'élite" : 'Soldat';
+    if (rank === 'Soldat' && !has(env('DISCORD_ROLE_MEMBER'))) return fail('role');
     const name = (m.nick || m.user.global_name || m.user.username || 'Membre').slice(0, 32);
     const uid = 'discord_' + m.user.id;
 
