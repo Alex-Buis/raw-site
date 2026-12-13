@@ -21,7 +21,7 @@ export default function ViewConnexion({ v }) {
         <p style={{ margin: "0", color: "#C4C4CC" }}>
           {"Connecte-toi avec ton compte Discord. Pas de mot de passe à créer : si tu as le rôle "}
           <strong style={{ color: "#C4B5FD" }}>
-            @RAW
+            AION
           </strong>
           {" sur notre serveur, tu entres directement."}
         </p>

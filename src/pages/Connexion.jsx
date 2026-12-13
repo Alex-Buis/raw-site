@@ -5,7 +5,7 @@ import '../views/Connexion.css';
 import { finishLogin, startLogin, useAuth } from '../lib/auth.jsx';
 
 const ERRORS = {
-  role: "Ton compte Discord n'a pas le rôle @RAW sur notre serveur. Demande-le à un officier, puis réessaie.",
+  role: "Ton compte Discord n'a pas le rôle AION sur notre serveur. Demande-le à un officier, puis réessaie.",
   guild: "Ton compte Discord n'est pas sur le serveur RAW. Rejoins-le d'abord, puis réessaie.",
   state: 'La connexion a expiré. Réessaie.',
   denied: 'Connexion annulée sur Discord.',
@@ -17,7 +17,8 @@ export default function Connexion() {
   const [params] = useSearchParams();
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(ERRORS[params.get('erreur')] || '');
+  const etape = params.get('etape');
+  const [error, setError] = useState(ERRORS[params.get('erreur')] ? ERRORS[params.get('erreur')] + (etape ? ' (code : ' + etape + ')' : '') : '');
   const retour = params.get('retour') || sessionStorage.getItem('raw-retour') || '/ma-semaine';
 
   // Retour de Discord : /connexion#token=...
@@ -28,7 +29,7 @@ export default function Connexion() {
     setBusy(true);
     finishLogin(decodeURIComponent(m[1]))
       .then(() => { sessionStorage.removeItem('raw-retour'); nav(retour, { replace: true }); })
-      .catch(() => setError(ERRORS.server))
+      .catch((e) => setError(ERRORS.server + ' (code : site-' + ((e && e.code) || 'erreur') + ')'))
       .finally(() => setBusy(false));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

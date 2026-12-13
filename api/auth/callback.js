@@ -1,4 +1,4 @@
-// Étape 2 : Discord nous renvoie ici. On vérifie le rôle @RAW sur le serveur de la guilde,
+// Étape 2 : Discord nous renvoie ici. On vérifie le rôle de membre (AION) sur le serveur de la guilde,
 // puis on fabrique un jeton Firebase avec le rang (Soldat, Officier d'élite, Commandant).
 import { admin, env, siteUrl } from '../_lib/admin.js';
 
@@ -9,12 +9,13 @@ const cookie = (req, name) => {
 
 export default async function handler(req, res) {
   const base = siteUrl(req);
-  const fail = (code) => { res.writeHead(302, { Location: base + '/connexion?erreur=' + code }); res.end(); };
+  const fail = (code, etape) => { res.writeHead(302, { Location: base + '/connexion?erreur=' + code + (etape ? '&etape=' + encodeURIComponent(String(etape).slice(0, 60)) : '') }); res.end(); };
   const url = new URL(req.url, base);
   if (url.searchParams.get('error')) return fail('denied');
   const code = url.searchParams.get('code');
   if (!code || !url.searchParams.get('state') || url.searchParams.get('state') !== cookie(req, 'raw_state')) return fail('state');
 
+  let step = 'discord';
   try {
     const tok = await fetch('https://discord.com/api/oauth2/token', {
       method: 'POST',
@@ -24,13 +25,14 @@ export default async function handler(req, res) {
         grant_type: 'authorization_code', code, redirect_uri: base + '/api/auth/callback'
       })
     }).then((r) => r.json());
-    if (!tok.access_token) return fail('server');
+    // Code court seulement (ex. invalid_client), jamais de secret.
+    if (!tok.access_token) return fail('server', 'discord-' + (tok.error || 'jeton'));
 
     const r = await fetch('https://discord.com/api/users/@me/guilds/' + env('DISCORD_GUILD_ID') + '/member', {
       headers: { Authorization: 'Bearer ' + tok.access_token }
     });
     if (r.status === 404) return fail('guild');
-    if (!r.ok) return fail('server');
+    if (!r.ok) return fail('server', 'membre-' + r.status);
     const m = await r.json();
     const roles = m.roles || [];
     // Chaque variable peut contenir plusieurs ID de rôles séparés par des virgules (ou rester vide).
@@ -41,6 +43,7 @@ export default async function handler(req, res) {
     const name = (m.nick || m.user.global_name || m.user.username || 'Membre').slice(0, 32);
     const uid = 'discord_' + m.user.id;
 
+    step = 'firebase';
     const { db, auth } = admin();
     const ref = db.doc('members/' + uid);
     const snap = await ref.get();
@@ -53,12 +56,13 @@ export default async function handler(req, res) {
     }
     await db.doc('accounts/' + uid).set({ discordId: m.user.id, lastLogin: today }, { merge: true });
 
+    step = 'jeton';
     const token = await auth.createCustomToken(uid, { rank, name });
     res.setHeader('Set-Cookie', 'raw_state=; Path=/api/auth; Max-Age=0');
     res.writeHead(302, { Location: base + '/connexion#token=' + encodeURIComponent(token) });
     res.end();
   } catch (e) {
     console.error(e);
-    fail('server');
+    fail('server', step + '-' + ((e && (e.code || e.errorInfo?.code)) || 'erreur'));
   }
 }
