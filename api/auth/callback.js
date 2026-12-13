@@ -33,9 +33,11 @@ export default async function handler(req, res) {
     if (!r.ok) return fail('server');
     const m = await r.json();
     const roles = m.roles || [];
-    if (!roles.includes(process.env.DISCORD_ROLE_MEMBER)) return fail('role');
-    const rank = roles.includes(process.env.DISCORD_ROLE_COMMANDER) ? 'Commandant'
-      : roles.includes(process.env.DISCORD_ROLE_OFFICER) ? "Officier d'élite" : 'Soldat';
+    // Chaque variable peut contenir plusieurs ID de rôles séparés par des virgules (ou rester vide).
+    const has = (v) => (v || '').split(',').map((x) => x.trim()).filter(Boolean).some((id) => roles.includes(id));
+    const rank = has(process.env.DISCORD_ROLE_COMMANDER) ? 'Commandant'
+      : has(process.env.DISCORD_ROLE_OFFICER) ? "Officier d'élite" : 'Soldat';
+    if (rank === 'Soldat' && !has(process.env.DISCORD_ROLE_MEMBER)) return fail('role');
     const name = (m.nick || m.user.global_name || m.user.username || 'Membre').slice(0, 32);
     const uid = 'discord_' + m.user.id;
 
