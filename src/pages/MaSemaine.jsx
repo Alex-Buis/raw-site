@@ -47,6 +47,31 @@ function Profile({ uid, me }) {
   );
 }
 
+function MyChars({ chars }) {
+  const [ok, setOk] = useState('');
+  if (!chars.length) return null;
+  const save = async (e, c) => {
+    e.preventDefault();
+    const el = e.currentTarget.elements;
+    await put('chars/' + c.id, { cp: el.cp.value.trim().slice(0, 10) || '—', mode: el.mode.value });
+    setOk(c.id); setTimeout(() => setOk(''), 2500);
+  };
+  return (
+    <div style={{ ...S.card, gap: 12, marginBottom: 16 }}>
+      <h2 style={{ margin: 0, fontSize: 20 }}>Mes persos</h2>
+      <p style={{ margin: 0, color: '#A1A1AA', fontSize: 14 }}>Le CP et le mode s'affichent sur le planning raid.</p>
+      {chars.map((c) => (
+        <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+          <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
+          <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={c.cp && c.cp !== '—' ? c.cp : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
+          <Field label="Mode" style={{ flex: '0 1 180px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option></Select></Field>
+          <Btn type="submit">Enregistrer</Btn>{ok === c.id ? <span style={{ color: '#4ADE80', fontWeight: 600 }}>Enregistré</span> : null}
+        </form>
+      ))}
+    </div>
+  );
+}
+
 export default function MaSemaine() {
   const { user, setUser } = useAuth();
   const nav = useNavigate();
@@ -132,7 +157,7 @@ export default function MaSemaine() {
       { label: 'Heures dispo', value: halfHours / 2 + ' h', color: '#4ADE80' }
     ],
     days,
-    profile: <Profile uid={user.uid} me={members.find((m) => m.id === user.uid)} />,
+    profile: <><MyChars chars={charDocs.filter((c) => c.owner === user.uid)} /><Profile uid={user.uid} me={members.find((m) => m.id === user.uid)} /></>,
     canInstall: !!prompt,
     install: () => { prompt.prompt(); setPrompt(null); },
     download: () => {
