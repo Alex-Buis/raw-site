@@ -47,7 +47,9 @@ export function startLogin(setUser) {
 /** Termine la connexion quand Discord nous renvoie sur /connexion#token=... */
 export async function finishLogin(token) {
   const { auth, au } = await firebase();
-  await au.signInWithCustomToken(auth, token);
+  const cred = await au.signInWithCustomToken(auth, token);
+  const t = await cred.user.getIdTokenResult(true);
+  return { uid: cred.user.uid, name: t.claims.name || 'Membre', rank: t.claims.rank || 'Soldat' };
 }
 
 export async function logout(setUser) {

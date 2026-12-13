@@ -29,7 +29,7 @@ export default function Connexion() {
     history.replaceState(null, '', window.location.pathname);
     setBusy(true);
     finishLogin(decodeURIComponent(m[1]))
-      .then(() => { sessionStorage.removeItem('raw-retour'); nav(retour, { replace: true }); })
+      .then((u) => { setUser(u); sessionStorage.removeItem('raw-retour'); nav(retour, { replace: true }); })
       .catch((e) => setError(ERRORS.server + ' (code : site-' + ((e && e.code) || 'erreur') + ' · clé ' + keyHint + ')'))
       .finally(() => setBusy(false));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
