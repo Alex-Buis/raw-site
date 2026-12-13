@@ -141,7 +141,7 @@ export default function ViewOfficiers({ v }) {
       </div>
       {" "}
       <span style={{ color: "#A1A1AA", fontSize: "14px" }}>
-        Passer une recrue en essai lance son mois d'essai. Une fois acceptée, donne-lui le rôle AION sur Discord : elle pourra se connecter et apparaîtra sur la page Membres.
+        Une fois une recrue acceptée, donne-lui le rôle AION sur Discord : elle pourra se connecter et apparaîtra sur la page Membres.
       </span>
       {" "}
     </section>

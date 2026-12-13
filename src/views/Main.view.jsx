@@ -784,7 +784,7 @@ export default function ViewMain({ v }) {
         </h1>
         {" "}
         <p className="up" style={{ margin: "0", fontSize: "20px", color: "#C4C4CC", maxWidth: "640px", animationDelay: ".24s" }}>
-          Une guilde soudée, en raid comme en PvP, qui joue à heures fixes, s'organise sans prise de tête et garde toujours une place pour les nouveaux.
+          Une guilde sympa, en raid comme en PvP, qui s'organise sans prise de tête et garde toujours une place pour les nouveaux.
         </p>
         {" "}
         <div className="up" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", fontSize: "14px", animationDelay: ".36s" }}>
@@ -1029,7 +1029,7 @@ export default function ViewMain({ v }) {
           </h3>
           {" "}
           <p style={{ margin: "0", color: "#C4C4CC" }}>
-            Raids du mercredi au dimanche de 21h à 23h30, sorties PvP en groupe le week-end. Le planning repart à zéro chaque mercredi à 8h.
+            Raids et PvP toute la semaine, selon les dispos de chacun sur le planning. Il repart à zéro chaque mercredi à 8h.
           </p>
         </div>
         {" "}

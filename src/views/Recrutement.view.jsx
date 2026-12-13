@@ -72,16 +72,13 @@ export default function ViewRecrutement({ v }) {
           {" "}
           <ul style={{ margin: "0", paddingLeft: "20px", color: "#C4C4CC", display: "flex", flexDirection: "column", gap: "6px" }}>
             <li>
-              Au moins deux soirs par semaine entre mercredi et dimanche
+              Se connecter au moins 3 fois par semaine, pas forcément le soir
             </li>
             <li>
               Un micro et le Discord de la guilde
             </li>
             <li>
-              Remplir ses dispos sur le planning avant mardi soir
-            </li>
-            <li>
-              Un mois d'essai, puis vote des officiers
+              Remplir ses dispos sur le planning
             </li>
           </ul>
         </div>
