@@ -23,7 +23,7 @@ export function findChars(json) {
     const name = o.name || o.pseudo || o.nom || o.perso || o.character;
     const cls = o.cls || o.class || o.classe || o.job;
     if (typeof name === 'string' && typeof cls === 'string' && lower[cls.toLowerCase()]) {
-      out.push({ name: name.trim().slice(0, 24), cls: lower[cls.toLowerCase()], cp: String(o.cp || o.CP || o.power || '—') });
+      out.push({ name: name.trim().slice(0, 24), cls: lower[cls.toLowerCase()], cp: String(o.cp || o.CP || o.power || '—'), ...(typeof (o.rank || o.rang) === 'string' ? { rank: (o.rank || o.rang).slice(0, 24) } : {}) });
     }
     Object.values(o).forEach(walk);
   };

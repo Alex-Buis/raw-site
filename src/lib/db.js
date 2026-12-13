@@ -2,6 +2,7 @@
 // qui garde tout dans le navigateur (localStorage) avec les données de la maquette.
 import { useEffect, useState } from 'react';
 import { seed } from './seed.js';
+import { memberCards } from './members.js';
 
 // Config publique du projet Firebase de RAW (ces valeurs finissent de toute façon dans le navigateur).
 // Les variables VITE_FIREBASE_* de Vercel ne servent que si elles sont bien formées.
@@ -124,10 +125,12 @@ export function useWatch(path) {
 /** Membres : lus directement par un membre connecté, sinon via la liste publique du serveur. */
 export function usePublicMembers(signedIn) {
   const direct = useWatch(isDemo || signedIn ? 'members' : null);
+  const chars = useWatch(isDemo || signedIn ? 'chars' : null);
   const [remote, setRemote] = useState(undefined);
   useEffect(() => {
     if (isDemo || signedIn) return;
     fetch('/api/members').then((r) => (r.ok ? r.json() : [])).then(setRemote).catch(() => setRemote([]));
   }, [signedIn]);
-  return isDemo || signedIn ? direct : remote;
+  if (isDemo || signedIn) return direct && chars ? memberCards(direct, chars) : direct;
+  return remote;
 }
