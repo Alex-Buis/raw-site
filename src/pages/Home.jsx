@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import View from '../views/Main.view.jsx';
 import '../views/Main.css';
 import { isDemo, useWatch } from '../lib/db.js';
-import { summarize } from '../lib/summary.js';
+import { summarize, classCounts } from '../lib/summary.js';
 import { CLASSES, ROLE_COLORS } from '../lib/classes.js';
 import { CLASS_ICONS } from '../lib/classIcons.jsx';
 import { weekId } from '../lib/week.js';
@@ -70,7 +70,7 @@ export default function Home() {
     }
   };
 
-  const s = sum || { memberCount: '—', tonight: '—', tonightGroups: 0, fullNights: '—', pvpPlayers: 0, next: null, ludra: '—', classes: CLASSES.map((c) => ({ name: c.name, count: 0, target: 0 })) };
+  const s = sum || { memberCount: '—', tonight: '—', tonightGroups: 0, fullNights: '—', pvpPlayers: 0, next: null, ludra: '—', classes: classCounts() };
   const nx = s.next;
   v.next = nx ? {
     when: nx.when, what: nx.what, badge: nx.lvl === 2 ? '2 groupes complets' : '1 groupe complet',

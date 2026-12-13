@@ -5,6 +5,7 @@ import { RANKS, useAuth } from '../lib/auth.jsx';
 import { CLASSES, CLASS_NAMES, DEFAULT_TARGETS } from '../lib/classes.js';
 import { frDateIso, sortByDateDesc } from '../lib/format.js';
 import { weekId } from '../lib/week.js';
+import { classCounts } from '../lib/summary.js';
 import { S } from '../components/ui.jsx';
 
 const ST = { contact: ['À contacter', '#2E1F1A', '#EE9A78'], trial: ['En essai', '#261F3D', '#C4B5FD'], ok: ['Accepté', '#1A3324', '#4ADE80'], no: ['Refusé', '#222228', '#A1A1AA'] };
@@ -107,8 +108,9 @@ export default function Officiers() {
   delete tg.id;
   const count = (k) => recs.filter((r) => r.status === k).length;
 
+  const counted = classCounts(chars, tg);
   const classes = CLASSES.map((c) => {
-    const n = members.filter((m) => m.cls === c.name).length;
+    const n = counted.find((x) => x.name === c.name).count;
     const t = tg[c.name] ?? 0;
     return {
       ...c, count: n, target: t, open: Math.max(0, t - n), pct: t ? Math.min(100, Math.round((n / t) * 100)) : 100,

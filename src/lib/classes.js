@@ -11,7 +11,7 @@ export const CLASSES = [
   { name: 'Brawler', role: 'DPS', color: '#EE9A78', isNew: true }
 ];
 export const CLASS_NAMES = CLASSES.map((c) => c.name);
-export const DEFAULT_TARGETS = { Templar: 3, Chanter: 3, Cleric: 4, Gladiator: 2, Assassin: 2, Ranger: 2, Sorcerer: 2, Spiritmaster: 2, Brawler: 1 };
+export const DEFAULT_TARGETS = { Templar: 10, Chanter: 10, Cleric: 10, Gladiator: 10, Assassin: 10, Ranger: 10, Sorcerer: 10, Spiritmaster: 10, Brawler: 10 };
 export const ROLE_COLORS = { Tank: ['#1F2E40', '#7FB2E5'], Support: ['#22392A', '#9BD39B'], DPS: ['#3A2620', '#EE9A78'] };
 export const roleOf = (cls) => (cls === 'Templar' ? 'Tank' : cls === 'Chanter' || cls === 'Cleric' ? 'Support' : 'DPS');
 /** Place dans un groupe de raid : 1 Templar + 1 Chanter + 1 Cleric + 2 DPS. */
