@@ -32,7 +32,7 @@ export function findChars(json) {
   return out.filter((c) => (seen.has(c.name) ? false : seen.add(c.name)));
 }
 
-function Tools({ commander }) {
+function Tools({ commander, chars }) {
   const [msg, setMsg] = useState('');
   const [found, setFound] = useState(null);
   const importRef = useRef(null);
@@ -74,7 +74,7 @@ function Tools({ commander }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span>{found.length} persos trouvés : {found.slice(0, 12).map((c) => c.name + ' (' + c.cls + ')').join(', ')}{found.length > 12 ? '…' : ''}</span>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" style={btn} disabled={!found.length} onClick={async () => { setMsg('Import en cours…'); let n = 0; try { for (const c of found) { await add('chars', { ...c, owner: 'import', mode: 'NH', created: Date.now() }); n++; } setMsg(n + ' persos importés.'); setFound(null); } catch (e) { setMsg('Import arrêté après ' + n + ' persos : ' + (e && e.code === 'permission-denied' ? 'la base a refusé l’écriture (règles Firestore à mettre à jour).' : (e && (e.code || e.message)) || 'erreur inconnue')); } }}>Importer</button>
+              <button type="button" style={btn} disabled={!found.length} onClick={async () => { setMsg('Import en cours…'); let n = 0; try { let up = 0; for (const c of found) { const same = chars.find((x) => (x.name || '').toLowerCase() === c.name.toLowerCase()); if (same) { const { cp, ...fix } = c; await put('chars/' + same.id, fix); up++; } else { await add('chars', { ...c, owner: 'import', mode: 'NH', created: Date.now() }); n++; } } setMsg(n + ' persos ajoutés, ' + up + ' déjà présents mis à jour (classe, rang).'); setFound(null); } catch (e) { setMsg('Import arrêté après ' + n + ' persos : ' + (e && e.code === 'permission-denied' ? 'la base a refusé l’écriture (règles Firestore à mettre à jour).' : (e && (e.code || e.message)) || 'erreur inconnue')); } }}>Importer</button>
               <button type="button" style={{ ...btn, borderColor: '#3C3C45', color: '#E7E7EA' }} onClick={() => setFound(null)}>Annuler</button>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function Officiers() {
         extra: <span style={{ display: 'flex', gap: 6 }}><button type="button" style={tiny} aria-label="Retirer une victoire" onClick={() => put('settings/stats', { ludra: Math.max(0, ludra - 1) })}>−</button><button type="button" style={tiny} aria-label="Ajouter une victoire" onClick={() => put('settings/stats', { ludra: ludra + 1 })}>+</button>{umami ? <a href={umami} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, alignSelf: 'center' }}>Voir les visites</a> : null}</span>
       }
     ],
-    tools: <Tools commander={(RANKS[user.rank] || 0) >= 3} />
+    tools: <Tools commander={(RANKS[user.rank] || 0) >= 3} chars={chars} />
   };
   return <View v={v} />;
 }
