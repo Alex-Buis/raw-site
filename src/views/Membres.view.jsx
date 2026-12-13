@@ -2,6 +2,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { css } from '../lib/css.js';
+import { ClassAvatar } from '../lib/classAvatars.jsx';
 
 export default function ViewMembres({ v }) {
   return (
@@ -123,9 +124,7 @@ export default function ViewMembres({ v }) {
             {" "}
             <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
               {" "}
-              <div style={css(m.avatar)} aria-hidden="true">
-                {m.initials}
-              </div>
+              <ClassAvatar cls={m.cls} name={m.name} />
               {" "}
               <div style={{ display: "flex", flexDirection: "column", minWidth: "0" }}>
                 <h2 style={{ margin: "0", fontSize: "19px" }}>
