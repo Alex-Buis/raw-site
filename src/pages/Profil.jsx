@@ -1,7 +1,8 @@
 // Mon profil : mes persos (CP, mode) et ma fiche sur la page Membres. On y arrive en cliquant sur son pseudo en haut.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { add, put, useWatch } from '../lib/db.js';
+import { add, put, remove, useWatch } from '../lib/db.js';
+import { weekId } from '../lib/week.js';
 import { useAuth } from '../lib/auth.jsx';
 import { CLASS_NAMES } from '../lib/classes.js';
 import { Area, Btn, Field, Input, S, Select } from '../components/ui.jsx';
@@ -38,6 +39,13 @@ function Profile({ uid, me }) {
 function MyChars({ chars }) {
   const [ok, setOk] = useState('');
   if (!chars.length) return null;
+  const del = async (c) => {
+    if (!window.confirm('Supprimer ' + c.name + ' ? Il disparaîtra du planning raid et PvP.')) return;
+    const w = weekId();
+    await remove('planning/' + w + '/raid/' + c.id).catch(() => {});
+    await remove('planning/' + w + '/pvp/' + c.id).catch(() => {});
+    await remove('chars/' + c.id);
+  };
   const save = async (e, c) => {
     e.preventDefault();
     const el = e.currentTarget.elements;
@@ -53,6 +61,7 @@ function MyChars({ chars }) {
           <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
           <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={c.cp && c.cp !== '—' ? c.cp : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
           <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
+          <Btn ghost onClick={() => del(c)} style={{ minWidth: 120, borderColor: '#5A3A30', color: '#EE9A78' }}>Supprimer</Btn>
           <Btn type="submit" aria-live="polite" style={ok === c.id ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok === c.id ? '✓ Enregistré' : 'Enregistrer'}</Btn>
         </form>
       ))}
