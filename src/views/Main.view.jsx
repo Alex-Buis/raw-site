@@ -875,39 +875,19 @@ export default function ViewMain({ v }) {
     <section aria-label="La guilde en chiffres" style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 24px 0" }}>
       {" "}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-        <div style={{ flex: "1 1 220px", background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
-          <span style={{ fontFamily: "Chakra Petch, sans-serif", fontSize: "40px", fontWeight: "700", lineHeight: "1.1", color: "#4ADE80" }}>
-            {v.tonight}
-          </span>
-          <span style={{ fontWeight: "600", color: "#E7E7EA" }}>
-            {v.tonightLabel}
-          </span>
-          <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
-            {v.tonightSub}
-          </span>
-        </div>
-        <div style={{ flex: "1 1 220px", background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
-          <span style={{ fontFamily: "Chakra Petch, sans-serif", fontSize: "40px", fontWeight: "700", lineHeight: "1.1", color: "#C4B5FD" }}>
-            {v.fullNights}
-          </span>
-          <span style={{ fontWeight: "600", color: "#E7E7EA" }}>
-            {v.fullNightsLabel}
-          </span>
-          <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
-            {v.pvpSub}
-          </span>
-        </div>
-        <div style={{ flex: "1 1 220px", background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
-          <span style={{ fontFamily: "Chakra Petch, sans-serif", fontSize: "40px", fontWeight: "700", lineHeight: "1.1", color: "#C4B5FD" }}>
-            {v.ludra}
-          </span>
-          <span style={{ fontWeight: "600", color: "#E7E7EA" }}>
-            fois Ludra vaincu
-          </span>
-          <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
-            depuis l'ouverture du sanctuaire
-          </span>
-        </div>
+        {v.stats.map((st) => (
+          <div key={st.label} style={{ flex: "1 1 220px", background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
+            <span style={{ fontFamily: "Chakra Petch, sans-serif", fontSize: "40px", fontWeight: "700", lineHeight: "1.1", color: st.color }}>
+              {st.value}
+            </span>
+            <span style={{ fontWeight: "600", color: "#E7E7EA" }}>
+              {st.label}
+            </span>
+            <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
+              {st.sub}
+            </span>
+          </div>
+        ))}
         <div style={{ flex: "1 1 220px", background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
           <span style={{ fontFamily: "Chakra Petch, sans-serif", fontSize: "40px", fontWeight: "700", lineHeight: "1.1", color: "#C4B5FD" }}>
             {v.memberCount}

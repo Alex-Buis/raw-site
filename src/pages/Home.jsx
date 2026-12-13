@@ -83,11 +83,26 @@ export default function Home() {
   };
   v.tonight = s.tonight;
   v.tonightLabel = s.tonight === 1 ? 'joueur dispo ce soir' : 'joueurs dispo ce soir';
-  v.tonightSub = s.tonightGroups >= 2 ? '2 groupes possibles à 21h' : s.tonightGroups === 1 ? '1 groupe possible à 21h' : 'Pas encore de groupe complet à 21h';
+  v.tonightSub = s.tonightGroups >= 2 ? '2 groupes possibles ce soir' : s.tonightGroups === 1 ? '1 groupe possible ce soir' : 'Pas encore de groupe complet ce soir';
   v.fullNights = s.fullNights;
   v.fullNightsLabel = s.fullNights === 1 ? 'soir à 2 groupes cette semaine' : 'soirs à 2 groupes cette semaine';
   v.pvpSub = s.pvpPlayers + (s.pvpPlayers > 1 ? ' joueurs inscrits en PvP' : ' joueur inscrit en PvP');
   v.ludra = s.ludra;
+  // Bandeau de chiffres : ceux du planning seulement quand ils ne sont pas à 0, complétés par des chiffres de la Légion.
+  {
+    const persos = s.classes.reduce((n, c) => n + c.count, 0);
+    const present = s.classes.filter((c) => c.count > 0);
+    const absent = s.classes.filter((c) => c.count === 0).map((c) => c.name);
+    const pl = (n, one, many) => (n > 1 ? many : one);
+    const list = [];
+    if (s.tonight > 0) list.push({ value: s.tonight, label: pl(s.tonight, 'joueur dispo ce soir', 'joueurs dispo ce soir'), sub: s.tonightGroups > 0 ? s.tonightGroups + pl(s.tonightGroups, ' groupe complet possible', ' groupes complets possibles') : 'Pas encore de groupe complet', color: '#4ADE80' });
+    if (s.fullNights > 0) list.push({ value: s.fullNights, label: pl(s.fullNights, 'soir à 2 groupes cette semaine', 'soirs à 2 groupes cette semaine'), sub: s.pvpPlayers > 0 ? s.pvpPlayers + pl(s.pvpPlayers, ' joueur inscrit en PvP', ' joueurs inscrits en PvP') : 'Raid à 10 possible', color: '#C4B5FD' });
+    if (+s.ludra > 0) list.push({ value: s.ludra, label: pl(+s.ludra, 'fois Ludra vaincu', 'fois Ludra vaincu'), sub: "depuis l'ouverture du sanctuaire", color: '#C4B5FD' });
+    if (persos > 0) list.push({ value: persos, label: 'persos dans la Légion', sub: 'Asmodiens · serveur Odar', color: '#4ADE80' });
+    list.push({ value: present.length + '/' + s.classes.length, label: 'classes représentées', sub: absent.length ? 'On cherche : ' + absent.join(', ') : 'Toutes les classes sont là', color: '#C4B5FD' });
+    list.push({ value: s.classes.length, label: 'classes jouables', sub: 'Brawler compris', color: '#C4B5FD' });
+    v.stats = list.slice(0, 3);
+  }
   v.memberCount = s.memberCount;
 
   v.classes = CLASSES.map((c) => {
