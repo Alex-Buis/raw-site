@@ -88,6 +88,7 @@ export default function Home() {
   v.fullNightsLabel = s.fullNights === 1 ? 'soir à 2 groupes cette semaine' : 'soirs à 2 groupes cette semaine';
   v.pvpSub = s.pvpPlayers + (s.pvpPlayers > 1 ? ' joueurs inscrits en PvP' : ' joueur inscrit en PvP');
   v.ludra = s.ludra;
+  v.memberCount = s.memberCount;
   // Bandeau de chiffres : ceux du planning seulement quand ils ne sont pas à 0, complétés par des chiffres de la Légion.
   {
     const persos = s.classes.reduce((n, c) => n + c.count, 0);
@@ -104,7 +105,6 @@ export default function Home() {
     // Effectif : profils inscrits, ou persos de la Légion tant que tout le monde ne s'est pas inscrit.
     if (typeof s.memberCount === 'number' && persos > s.memberCount) v.memberCount = persos;
   }
-  v.memberCount = s.memberCount;
 
   v.classes = CLASSES.map((c) => {
     const x = s.classes.find((y) => y.name === c.name) || { count: 0, target: 0 };
