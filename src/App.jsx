@@ -1,26 +1,48 @@
-import { lazy, Suspense } from 'react';
+import { Component, lazy, Suspense } from 'react';
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { AuthProvider, isOfficer, useAuth } from './lib/auth.jsx';
 import Home from './pages/Home.jsx';
 
+// Après une mise à jour du site, un onglet resté ouvert peut demander un fichier qui n'existe plus :
+// on recharge la page une fois pour récupérer la nouvelle version.
+const page = (load) => lazy(() => load().then((m) => { sessionStorage.removeItem('raw-reload'); return m; }).catch((err) => {
+  if (!sessionStorage.getItem('raw-reload')) { sessionStorage.setItem('raw-reload', '1'); window.location.reload(); return new Promise(() => {}); }
+  throw err;
+}));
+
+/** Si une page plante, on propose de recharger au lieu d'afficher une page vide. */
+class Oops extends Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div style={{ padding: '80px 24px', textAlign: 'center', color: '#C4C4CC' }}>
+        <p>La page n'a pas pu s'afficher.</p>
+        <button type="button" onClick={() => { sessionStorage.removeItem('raw-reload'); window.location.reload(); }} style={{ minHeight: 44, padding: '0 18px', borderRadius: 10, border: '1px solid #A78BFA', background: 'transparent', color: '#C4B5FD', fontWeight: 700 }}>Recharger</button>
+      </div>
+    );
+  }
+}
+
 const P = {
-  Actus: lazy(() => import('./pages/Actus.jsx')),
-  Galerie: lazy(() => import('./pages/Galerie.jsx')),
-  Membres: lazy(() => import('./pages/Membres.jsx')),
-  Recrutement: lazy(() => import('./pages/Recrutement.jsx')),
-  MaSemaine: lazy(() => import('./pages/MaSemaine.jsx')),
-  Planning: lazy(() => import('./pages/Planning.jsx')),
-  PvP: lazy(() => import('./pages/PvP.jsx')),
-  Raids: lazy(() => import('./pages/Raids.jsx')),
-  Calendrier: lazy(() => import('./pages/Calendrier.jsx')),
-  Sondages: lazy(() => import('./pages/Sondages.jsx')),
-  Liens: lazy(() => import('./pages/Liens.jsx')),
-  Officiers: lazy(() => import('./pages/Officiers.jsx')),
-  Confidentialite: lazy(() => import('./pages/Confidentialite.jsx')),
-  CGU: lazy(() => import('./pages/CGU.jsx')),
-  Connexion: lazy(() => import('./pages/Connexion.jsx')),
-  NotFound: lazy(() => import('./pages/NotFound.jsx'))
+  Actus: page(() => import('./pages/Actus.jsx')),
+  Galerie: page(() => import('./pages/Galerie.jsx')),
+  Membres: page(() => import('./pages/Membres.jsx')),
+  Recrutement: page(() => import('./pages/Recrutement.jsx')),
+  MaSemaine: page(() => import('./pages/MaSemaine.jsx')),
+  Planning: page(() => import('./pages/Planning.jsx')),
+  PvP: page(() => import('./pages/PvP.jsx')),
+  Raids: page(() => import('./pages/Raids.jsx')),
+  Calendrier: page(() => import('./pages/Calendrier.jsx')),
+  Sondages: page(() => import('./pages/Sondages.jsx')),
+  Liens: page(() => import('./pages/Liens.jsx')),
+  Officiers: page(() => import('./pages/Officiers.jsx')),
+  Confidentialite: page(() => import('./pages/Confidentialite.jsx')),
+  CGU: page(() => import('./pages/CGU.jsx')),
+  Connexion: page(() => import('./pages/Connexion.jsx')),
+  NotFound: page(() => import('./pages/NotFound.jsx'))
 };
 
 const Loading = () => <div style={{ padding: '80px 24px', textAlign: 'center', color: '#A1A1AA' }}>Chargement…</div>;
@@ -42,7 +64,7 @@ export default function App() {
   return (
     <AuthProvider>
       <Router>
-        <Suspense fallback={<Loading />}>
+        <Oops><Suspense fallback={<Loading />}>
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<Home />} />
@@ -64,7 +86,7 @@ export default function App() {
               <Route path="*" element={<P.NotFound />} />
             </Route>
           </Routes>
-        </Suspense>
+        </Suspense></Oops>
       </Router>
     </AuthProvider>
   );

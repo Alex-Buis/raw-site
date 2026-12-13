@@ -56,6 +56,9 @@ function Snow() {
 const nl = ({ isActive }) => 'nl' + (isActive ? ' on' : '');
 
 export default function Layout() {
+  // Le voile de l'animation d'ouverture est retiré au bout de 2 s, même si l'animation CSS ne s'est pas jouée.
+  const [intro, setIntro] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setIntro(false), 2000); return () => clearTimeout(t); }, []);
   const { user, setUser } = useAuth();
   const loc = useLocation();
   const [consent, setC] = useState(getConsent());
@@ -79,7 +82,7 @@ export default function Layout() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#0E0E11', color: '#E7E7EA', fontFamily: 'Inter, system-ui, sans-serif', fontSize: 16, lineHeight: 1.5, display: 'flex', flexDirection: 'column' }}>
-      <div className="tp" aria-hidden="true"><div className="tp-seal"><Seal /></div><div className="tp-flash" /></div>
+      {intro ? <div className="tp" aria-hidden="true"><div className="tp-seal"><Seal /></div><div className="tp-flash" /></div> : null}
       <Snow />
       <a href="#contenu" className="skip">Aller au contenu</a>
       {isDemo ? (
