@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import View from '../views/Connexion.view.jsx';
 import '../views/Connexion.css';
 import { finishLogin, startLogin, useAuth } from '../lib/auth.jsx';
+import { keyHint } from '../lib/db.js';
 
 const ERRORS = {
   role: "Ton compte Discord n'a pas le rôle AION sur notre serveur. Demande-le à un officier, puis réessaie.",
@@ -29,7 +30,7 @@ export default function Connexion() {
     setBusy(true);
     finishLogin(decodeURIComponent(m[1]))
       .then(() => { sessionStorage.removeItem('raw-retour'); nav(retour, { replace: true }); })
-      .catch((e) => setError(ERRORS.server + ' (code : site-' + ((e && e.code) || 'erreur') + ')'))
+      .catch((e) => setError(ERRORS.server + ' (code : site-' + ((e && e.code) || 'erreur') + ' · clé ' + keyHint + ')'))
       .finally(() => setBusy(false));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

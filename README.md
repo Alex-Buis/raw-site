@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Sans variables `VITE_FIREBASE_*`, le site démarre en **mode démo** : données fictives
+Avec `VITE_DEMO=1` (`VITE_DEMO=1 npm run dev`), le site démarre en **mode démo** : données fictives
 dans le navigateur, connexion simulée (Commandant). Bouton « Remettre à zéro » dans le bandeau.
 
 ## Mise en ligne

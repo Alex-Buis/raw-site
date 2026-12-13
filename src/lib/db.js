@@ -3,14 +3,25 @@
 import { useEffect, useState } from 'react';
 import { seed } from './seed.js';
 
-// Retire espaces et guillemets collés par erreur dans Vercel.
-const clean = (v) => (v || '').trim().replace(/^["']|["']$/g, '').trim() || undefined;
-const cfg = {
-  apiKey: clean(import.meta.env.VITE_FIREBASE_API_KEY),
-  authDomain: clean(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
-  projectId: clean(import.meta.env.VITE_FIREBASE_PROJECT_ID),
-  appId: clean(import.meta.env.VITE_FIREBASE_APP_ID)
+// Config publique du projet Firebase de RAW (ces valeurs finissent de toute façon dans le navigateur).
+// Les variables VITE_FIREBASE_* de Vercel ne servent que si elles sont bien formées.
+const RAW_FIREBASE = {
+  apiKey: 'AIzaSyAV1rRyAlJ4F4wN-BP33H9P7yhnO1oNURg',
+  authDomain: 'raw-site-f932e.firebaseapp.com',
+  projectId: 'raw-site-f932e',
+  appId: '1:355297491356:web:8a2ddf1b6c00b2e04ff059'
 };
+const clean = (v) => (v || '').trim().replace(/^["']|["']$/g, '').trim();
+const pick = (v, ok, dflt) => (ok.test(clean(v)) ? clean(v) : dflt);
+const demoBuild = import.meta.env.VITE_DEMO === '1';
+const cfg = demoBuild ? {} : {
+  apiKey: pick(import.meta.env.VITE_FIREBASE_API_KEY, /^AIza[\w-]{35}$/, RAW_FIREBASE.apiKey),
+  authDomain: pick(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN, /^[\w.-]+\.(firebaseapp\.com|web\.app)$/, RAW_FIREBASE.authDomain),
+  projectId: pick(import.meta.env.VITE_FIREBASE_PROJECT_ID, /^[a-z0-9-]{4,40}$/, RAW_FIREBASE.projectId),
+  appId: pick(import.meta.env.VITE_FIREBASE_APP_ID, /^1:\d+:web:[0-9a-f]+$/, RAW_FIREBASE.appId)
+};
+/** Pour le diagnostic : fin de la clé réellement utilisée (publique). */
+export const keyHint = cfg.apiKey ? cfg.apiKey.length + '…' + cfg.apiKey.slice(-4) : '';
 
 export const isDemo = !cfg.apiKey || !cfg.projectId;
 
