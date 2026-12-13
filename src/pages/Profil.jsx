@@ -39,6 +39,7 @@ function Profile({ uid, me }) {
 
 function MyChars({ chars }) {
   const [ok, setOk] = useState('');
+  const [edit, setEdit] = useState('');
   if (!chars.length) return null;
   const del = async (c) => {
     if (!window.confirm('Supprimer ' + c.name + ' ? Il disparaîtra du planning raid et PvP.')) return;
@@ -50,19 +51,28 @@ function MyChars({ chars }) {
   const save = async (e, c) => {
     e.preventDefault();
     const el = e.currentTarget.elements;
-    await put('chars/' + c.id, { cp: formatCp(el.cp.value), mode: el.mode.value });
-    setOk(c.id); setTimeout(() => setOk(''), 2500);
+    const more = edit === c.id && el.cname.value.trim() ? { name: el.cname.value.trim().slice(0, 24), cls: el.ccls.value } : {};
+    await put('chars/' + c.id, { cp: formatCp(el.cp.value), mode: el.mode.value, ...more });
+    setEdit(''); setOk(c.id); setTimeout(() => setOk(''), 2500);
   };
   return (
     <div style={{ ...S.card, gap: 12, marginBottom: 16 }}>
       <h2 style={{ margin: 0, fontSize: 20 }}>Mes persos</h2>
-      <p style={{ margin: 0, color: '#A1A1AA', fontSize: 14 }}>Le CP et le mode s'affichent sur le planning raid. Mode « Aucun » : le perso n'apparaît pas dans les groupes de raid.</p>
+      <p style={{ margin: 0, color: '#A1A1AA', fontSize: 14 }}>« Modifier » pour changer le nom ou la classe. Le CP et le mode s'affichent sur le planning raid. Mode « Aucun » : le perso n'apparaît pas dans les groupes de raid.</p>
       {chars.map((c) => (
         <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end', paddingBottom: 14, borderBottom: '1px solid #2A2A31' }}>
-          <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
+          {edit === c.id ? (
+            <>
+              <Field label="Nom" style={{ flex: '1 1 160px' }}><Input name="cname" defaultValue={c.name} required maxLength={24} /></Field>
+              <Field label="Classe" style={{ flex: '0 1 170px' }}><Select name="ccls" defaultValue={c.cls}>{CLASS_NAMES.map((x) => <option key={x}>{x}</option>)}</Select></Field>
+            </>
+          ) : (
+            <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
+          )}
           <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={parseCp(c.cp) ? formatCp(c.cp) : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
           <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
           <Btn type="submit" aria-live="polite" style={ok === c.id ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok === c.id ? '✓ Enregistré' : 'Enregistrer'}</Btn>
+          <Btn ghost onClick={() => setEdit(edit === c.id ? '' : c.id)} aria-pressed={edit === c.id} style={{ minWidth: 110 }}>{edit === c.id ? 'Annuler' : 'Modifier'}</Btn>
           <Btn ghost onClick={() => del(c)} style={{ minWidth: 120, borderColor: '#5A3A30', color: '#EE9A78' }}>Supprimer</Btn>
         </form>
       ))}
