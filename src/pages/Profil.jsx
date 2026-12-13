@@ -62,8 +62,8 @@ function MyChars({ chars }) {
           <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
           <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={parseCp(c.cp) ? formatCp(c.cp) : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
           <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
-          <Btn ghost onClick={() => del(c)} style={{ minWidth: 120, borderColor: '#5A3A30', color: '#EE9A78' }}>Supprimer</Btn>
           <Btn type="submit" aria-live="polite" style={ok === c.id ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140, transition: 'background .2s' } : { minWidth: 140, transition: 'background .2s' }}>{ok === c.id ? '✓ Enregistré' : 'Enregistrer'}</Btn>
+          <Btn ghost onClick={() => del(c)} style={{ minWidth: 120, borderColor: '#5A3A30', color: '#EE9A78' }}>Supprimer</Btn>
         </form>
       ))}
     </div>
