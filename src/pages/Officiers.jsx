@@ -74,7 +74,7 @@ function Tools({ commander }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span>{found.length} persos trouvés : {found.slice(0, 12).map((c) => c.name + ' (' + c.cls + ')').join(', ')}{found.length > 12 ? '…' : ''}</span>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" style={btn} disabled={!found.length} onClick={async () => { for (const c of found) await add('chars', { ...c, owner: 'import', mode: 'NH', created: Date.now() }); setMsg(found.length + ' persos importés.'); setFound(null); }}>Importer</button>
+              <button type="button" style={btn} disabled={!found.length} onClick={async () => { setMsg('Import en cours…'); let n = 0; try { for (const c of found) { await add('chars', { ...c, owner: 'import', mode: 'NH', created: Date.now() }); n++; } setMsg(n + ' persos importés.'); setFound(null); } catch (e) { setMsg('Import arrêté après ' + n + ' persos : ' + (e && e.code === 'permission-denied' ? 'la base a refusé l’écriture (règles Firestore à mettre à jour).' : (e && (e.code || e.message)) || 'erreur inconnue')); } }}>Importer</button>
               <button type="button" style={{ ...btn, borderColor: '#3C3C45', color: '#E7E7EA' }} onClick={() => setFound(null)}>Annuler</button>
             </div>
           </div>

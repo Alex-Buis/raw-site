@@ -26,7 +26,8 @@ service cloud.firestore {
     // Personnages du planning
     match /chars/{id} {
       allow read: if member();
-      allow create: if member() && request.resource.data.owner == request.auth.uid;
+      allow create: if member() && (request.resource.data.owner == request.auth.uid
+        || (officer() && request.resource.data.owner == 'import'));
       allow update: if member() && (
         (resource.data.owner == request.auth.uid && request.resource.data.owner == request.auth.uid)
         || (resource.data.owner == 'import' && request.resource.data.owner == request.auth.uid
