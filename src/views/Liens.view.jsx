@@ -1,6 +1,7 @@
 // Généré depuis la maquette (Liens.dc.html) puis adapté à la main.
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { DISCORD_INVITE } from '../lib/site.js';
 
 export default function ViewLiens({ v }) {
   return (
@@ -36,9 +37,15 @@ export default function ViewLiens({ v }) {
           </span>
         </div>
         {" "}
-        <span style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", padding: "0 20px", borderRadius: "10px", background: "#A78BFA", color: "#0E0E11", fontWeight: "700", textDecoration: "none" }}>
-          Lien d\'invitation Discord à ajouter
-        </span>
+        {DISCORD_INVITE ? (
+          <a href={DISCORD_INVITE} target="_blank" rel="noopener" style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", padding: "0 20px", borderRadius: "10px", background: "#A78BFA", color: "#0E0E11", fontWeight: "700", textDecoration: "none" }}>
+            Rejoindre le Discord ↗
+          </a>
+        ) : (
+          <span style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", padding: "0 20px", borderRadius: "10px", border: "1px solid #3C3C45", color: "#C4C4CC", fontWeight: "600" }}>
+            Invitation Discord : demande-la à un officier
+          </span>
+        )}
         {" "}
       </div>
       {" "}
