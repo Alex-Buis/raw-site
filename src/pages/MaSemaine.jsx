@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import View from '../views/MaSemaine.view.jsx';
 import { put, remove, useWatch } from '../lib/db.js';
 import { logout, useAuth } from '../lib/auth.jsx';
@@ -17,60 +17,6 @@ const ranges = (arr) => {
   return out;
 };
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-
-function Profile({ uid, me }) {
-  const [ok, setOk] = useState(false);
-  if (!me) return null;
-  const submit = async (e) => {
-    e.preventDefault();
-    const el = e.currentTarget.elements;
-    await put('members/' + uid, {
-      cls: el.cls.value, cp: el.cp.value.trim(), ilvl: el.ilvl.value.trim(), bio: el.bio.value.trim().slice(0, 200),
-      build: el.build.value.trim(), stigma: el.stigma.value.trim(), hidden: el.hidden.checked
-    });
-    setOk(true); setTimeout(() => setOk(false), 2500);
-  };
-  return (
-    <details style={{ ...S.card, gap: 0 }}>
-      <summary style={{ cursor: 'pointer', fontWeight: 700, minHeight: 28, display: 'flex', alignItems: 'center' }}>Mon profil sur la page Membres</summary>
-      <form onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginTop: 14 }}>
-        <Field label="Classe"><Select name="cls" defaultValue={me.cls || ''}>{CLASS_NAMES.map((c) => <option key={c}>{c}</option>)}</Select></Field>
-        <Field label="CP"><Input name="cp" defaultValue={me.cp || ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
-        <Field label="Niveau d'objet"><Input name="ilvl" defaultValue={me.ilvl || ''} placeholder="Ex. 2 600" maxLength={10} /></Field>
-        <Field label="Lien vers mon build"><Input name="build" type="url" defaultValue={me.build || ''} placeholder="https://…" /></Field>
-        <Field label="Lien vers mes Stigmas"><Input name="stigma" type="url" defaultValue={me.stigma || ''} placeholder="https://…" /></Field>
-        <Field label="Petite présentation" style={{ gridColumn: '1 / -1' }}><Area name="bio" defaultValue={me.bio || ''} maxLength={200} style={{ minHeight: 70 }} /></Field>
-        <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14, color: '#C4C4CC' }}><input type="checkbox" name="hidden" defaultChecked={!!me.hidden} /> Ne pas m'afficher sur la page publique Membres</label>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><Btn type="submit">Enregistrer</Btn>{ok ? <span style={{ color: '#4ADE80', fontWeight: 600 }}>Enregistré</span> : null}</div>
-      </form>
-    </details>
-  );
-}
-
-function MyChars({ chars }) {
-  const [ok, setOk] = useState('');
-  if (!chars.length) return null;
-  const save = async (e, c) => {
-    e.preventDefault();
-    const el = e.currentTarget.elements;
-    await put('chars/' + c.id, { cp: el.cp.value.trim().slice(0, 10) || '—', mode: el.mode.value });
-    setOk(c.id); setTimeout(() => setOk(''), 2500);
-  };
-  return (
-    <div style={{ ...S.card, gap: 12, marginBottom: 16 }}>
-      <h2 style={{ margin: 0, fontSize: 20 }}>Mes persos</h2>
-      <p style={{ margin: 0, color: '#A1A1AA', fontSize: 14 }}>Le CP et le mode s'affichent sur le planning raid.</p>
-      {chars.map((c) => (
-        <form key={c.id} onSubmit={(e) => save(e, c)} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
-          <div style={{ flex: '1 1 160px', fontWeight: 700 }}>{c.name}<div style={{ fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>{c.cls}</div></div>
-          <Field label="CP" style={{ flex: '0 1 140px' }}><Input name="cp" defaultValue={c.cp && c.cp !== '—' ? c.cp : ''} placeholder="Ex. 48 200" maxLength={10} /></Field>
-          <Field label="Mode" style={{ flex: '0 1 180px' }}><Select name="mode" defaultValue={c.mode || 'NH'}><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option></Select></Field>
-          <Btn type="submit">Enregistrer</Btn>{ok === c.id ? <span style={{ color: '#4ADE80', fontWeight: 600 }}>Enregistré</span> : null}
-        </form>
-      ))}
-    </div>
-  );
-}
 
 export default function MaSemaine() {
   const { user, setUser } = useAuth();
@@ -90,7 +36,7 @@ export default function MaSemaine() {
     return () => window.removeEventListener('beforeinstallprompt', h);
   }, []);
 
-  const me = members.find((m) => m.id === user.uid) || { name: user.name, rank: user.rank };
+  const me = members.find((m) => m.id === user.uid) || { name: user.name, rank: user.shown || user.rank };
   const raid = mergeChars(charDocs, raidDocs);
   const pvp = mergeChars(charDocs, pvpDocs);
   const mine = raid.filter((c) => c.owner === user.uid);
@@ -145,7 +91,7 @@ export default function MaSemaine() {
     name: me.name || user.name,
     initial: (me.name || user.name || '?')[0].toUpperCase(),
     avatarStyle: 'width: 72px; height: 72px; border-radius: 999px; background: ' + rc[0] + '; border: 2px solid ' + rc[1] + '; color: ' + rc[1] + '; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px',
-    sub: [me.cls, me.rank || user.rank, me.ilvl ? "niveau d'objet " + me.ilvl : null, 'semaine du ' + s.getUTCDate() + ' au ' + e.getUTCDate() + ' ' + MONTHS[e.getUTCMonth()]].filter(Boolean).join(' · '),
+    sub: [me.cls, me.rank || user.shown || user.rank, me.ilvl ? "niveau d'objet " + me.ilvl : null, 'semaine du ' + s.getUTCDate() + ' au ' + e.getUTCDate() + ' ' + MONTHS[e.getUTCMonth()]].filter(Boolean).join(' · '),
     party: party.join(' '),
     missing: mine.length === 0 ? 'Ajoute ton personnage sur le planning' : todo.length ? 'Il te reste ' + todo.map((i) => LONG[i].toLowerCase() + ' ' + DATES[i].split(' ')[0]).join(', ') + ' à remplir' : '',
     doneText: absent.length ? "C'est noté : absent·e " + absent.map((i) => LONG[i].toLowerCase()).join(', ') + '. Ton planning est complet pour la semaine.' : 'Ton planning est complet pour la semaine. Merci !',
@@ -157,7 +103,11 @@ export default function MaSemaine() {
       { label: 'Heures dispo', value: halfHours / 2 + ' h', color: '#4ADE80' }
     ],
     days,
-    profile: <><MyChars chars={charDocs.filter((c) => c.owner === user.uid)} /><Profile uid={user.uid} me={members.find((m) => m.id === user.uid)} /></>,
+    profile: (
+      <Link to="/profil" style={{ ...S.card, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', textDecoration: 'none', color: '#F4F4F5', fontWeight: 700 }}>
+        <span>Mon profil et mes persos <span style={{ display: 'block', fontWeight: 400, fontSize: 14, color: '#A1A1AA' }}>CP, mode de raid, fiche de la page Membres</span></span><span aria-hidden="true" style={{ color: '#C4B5FD' }}>→</span>
+      </Link>
+    ),
     canInstall: !!prompt,
     install: () => { prompt.prompt(); setPrompt(null); },
     download: () => {

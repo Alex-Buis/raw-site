@@ -3,3 +3,9 @@
 @keyframes savedA{0%{opacity:0;transform:translateY(4px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 @keyframes savedB{0%{opacity:0;transform:translateY(4px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 @keyframes tickdraw{to{stroke-dashoffset:0}}
+
+/* Boutons rapides des dispos : réaction au survol */
+.gdaybtns button{transition:transform .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;cursor:pointer}
+.gdaybtns button:hover{transform:translateY(-2px);border-color:#A78BFA !important;background:#221D33 !important;color:#F4F4F5 !important;box-shadow:0 4px 14px rgba(167,139,250,.25)}
+.gdaybtns button:active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){.gdaybtns button,.gdaybtns button:hover{transform:none;transition:none}}

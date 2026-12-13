@@ -32,6 +32,7 @@ const P = {
   Membres: page(() => import('./pages/Membres.jsx')),
   Recrutement: page(() => import('./pages/Recrutement.jsx')),
   MaSemaine: page(() => import('./pages/MaSemaine.jsx')),
+  Profil: page(() => import('./pages/Profil.jsx')),
   Planning: page(() => import('./pages/Planning.jsx')),
   PvP: page(() => import('./pages/PvP.jsx')),
   Raids: page(() => import('./pages/Raids.jsx')),
@@ -76,6 +77,7 @@ export default function App() {
               <Route path="confidentialite" element={<P.Confidentialite />} />
               <Route path="cgu" element={<P.CGU />} />
               <Route path="ma-semaine" element={m(P.MaSemaine)} />
+              <Route path="profil" element={m(P.Profil)} />
               <Route path="planning" element={m(P.Planning)} />
               <Route path="pvp" element={m(P.PvP)} />
               <Route path="compos" element={m(P.Raids)} />

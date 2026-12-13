@@ -83,5 +83,10 @@
   "title": "RAW · Sondages",
   "description": "Espace membres de la guilde RAW.",
   "robots": "noindex"
+ },
+ "Profil": {
+  "title": "RAW · Mon profil",
+  "description": "Espace membres de la guilde RAW.",
+  "robots": "noindex"
  }
 }

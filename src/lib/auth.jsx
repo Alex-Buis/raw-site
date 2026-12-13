@@ -24,7 +24,7 @@ export function AuthProvider({ children }) {
       stop = au.onIdTokenChanged(auth, async (fu) => {
         if (!fu) { setState({ user: null, ready: true }); return; }
         const t = await fu.getIdTokenResult();
-        setState({ user: { uid: fu.uid, name: t.claims.name || 'Membre', rank: t.claims.rank || 'Soldat' }, ready: true });
+        setState({ user: { uid: fu.uid, name: t.claims.name || 'Membre', rank: t.claims.rank || 'Soldat', shown: t.claims.shown || t.claims.rank || 'Soldat' }, ready: true });
       });
     });
     return () => stop();
@@ -49,7 +49,7 @@ export async function finishLogin(token) {
   const { auth, au } = await firebase();
   const cred = await au.signInWithCustomToken(auth, token);
   const t = await cred.user.getIdTokenResult(true);
-  return { uid: cred.user.uid, name: t.claims.name || 'Membre', rank: t.claims.rank || 'Soldat' };
+  return { uid: cred.user.uid, name: t.claims.name || 'Membre', rank: t.claims.rank || 'Soldat', shown: t.claims.shown || t.claims.rank || 'Soldat' };
 }
 
 export async function logout(setUser) {

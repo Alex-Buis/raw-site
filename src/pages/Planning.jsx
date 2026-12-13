@@ -8,7 +8,7 @@ import { inMode, raidDay } from '../lib/planning.js';
 import { DAYS, LONG, SLOTS, fmtH, weekDates, weekStart, weekHeads } from '../lib/week.js';
 import { ROLE_COLORS, roleOf } from '../lib/classes.js';
 
-const MODE = { N: 'Normal', H: 'Hard', NH: 'Normal + Hard' };
+const MODE = { N: 'Normal', H: 'Hard', NH: 'Normal + Hard', '0': 'Aucun (hors raid)' };
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 export function weekText() {

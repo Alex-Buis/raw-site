@@ -6,7 +6,7 @@ import { getConsent, setConsent } from '../lib/consent.js';
 import meta from '../lib/meta.json';
 
 const ROUTE_META = {
-  '/': 'Main', '/actus': 'Actus', '/galerie': 'Galerie', '/membres': 'Membres', '/recrutement': 'Recrutement',
+  '/': 'Main', '/actus': 'Actus', '/galerie': 'Galerie', '/membres': 'Membres', '/recrutement': 'Recrutement', '/profil': 'Profil',
   '/ma-semaine': 'MaSemaine', '/planning': 'Planning', '/pvp': 'PvP', '/compos': 'Raids', '/calendrier': 'Calendrier',
   '/sondages': 'Sondages', '/liens': 'Liens', '/officiers': 'Officiers', '/confidentialite': 'Confidentialite',
   '/cgu': 'CGU', '/connexion': 'Connexion'
@@ -106,7 +106,7 @@ export default function Layout() {
           </div>
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 14, color: '#C4C4CC' }}><strong style={{ color: '#F4F4F5' }}>{user.name}</strong> · {user.rank}</span>
+              <Link to="/profil" title="Mon profil et mes persos" style={{ fontSize: 14, color: '#C4C4CC', textDecoration: 'none' }}><strong style={{ color: '#F4F4F5' }}>{user.name}</strong> · {user.shown || user.rank}</Link>
               <button type="button" onClick={() => logout(setUser)} style={{ minHeight: 44, padding: '0 14px', border: '1px solid #3C3C45', borderRadius: 8, background: 'transparent', color: '#E7E7EA', fontSize: 14, fontWeight: 600 }}>Déconnexion</button>
             </div>
           ) : (

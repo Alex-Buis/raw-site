@@ -39,8 +39,10 @@ export default async function handler(req, res) {
     const has = (v) => (v || '').split(',').map((x) => x.trim()).filter(Boolean).some((id) => roles.includes(id));
     // DISCORD_ADMIN_IDS : ID d'utilisateurs Discord qui sont Commandant sur le site seulement.
     const siteAdmin = env('DISCORD_ADMIN_IDS').split(',').map((x) => x.trim()).includes(m.user.id);
-    const rank = siteAdmin || has(env('DISCORD_ROLE_COMMANDER')) ? 'Commandant'
+    // shown = rang affiché (celui des rôles Discord) ; rank = droits sur le site (un admin du site est Commandant en coulisse).
+    const shown = has(env('DISCORD_ROLE_COMMANDER')) ? 'Commandant'
       : has(env('DISCORD_ROLE_OFFICER')) ? "Officier d'élite" : 'Soldat';
+    const rank = siteAdmin ? 'Commandant' : shown;
     if (rank === 'Soldat' && !has(env('DISCORD_ROLE_MEMBER'))) return fail('role');
     const name = (m.nick || m.user.global_name || m.user.username || 'Membre').slice(0, 32);
     const uid = 'discord_' + m.user.id;
@@ -52,14 +54,14 @@ export default async function handler(req, res) {
     const today = new Date().toISOString().slice(0, 10);
     const joined = (m.joined_at || '').slice(0, 10) || today;
     if (!snap.exists) {
-      await ref.set({ name, rank, cls: '', cp: '', ilvl: '', bio: '', build: '', stigma: '', joined, since: joined.slice(0, 4) });
+      await ref.set({ name, rank: shown, cls: '', cp: '', ilvl: '', bio: '', build: '', stigma: '', joined, since: joined.slice(0, 4) });
     } else {
-      await ref.set({ name, rank }, { merge: true });
+      await ref.set({ name, rank: shown }, { merge: true });
     }
     await db.doc('accounts/' + uid).set({ discordId: m.user.id, lastLogin: today }, { merge: true });
 
     step = 'jeton';
-    const token = await auth.createCustomToken(uid, { rank, name });
+    const token = await auth.createCustomToken(uid, { rank, shown, name });
     res.setHeader('Set-Cookie', 'raw_state=; Path=/api/auth; Max-Age=0');
     res.writeHead(302, { Location: base + '/connexion#token=' + encodeURIComponent(token) });
     res.end();
