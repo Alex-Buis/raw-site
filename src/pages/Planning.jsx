@@ -46,7 +46,7 @@ export function buildGrid(P, ed, paint, setPaint) {
     pmLabel: 'Après-midi 14h–18h le ' + LONG[i].toLowerCase(),
     copy: () => { const src = ed.days[i].slice(); P.setDays(ed.id, ed.days.map(() => src.slice())); },
     copyLabel: 'Copier le ' + LONG[i].toLowerCase() + ' sur tous les soirs',
-    allLabel: 'Soirée de raid 20h30–0h le ' + LONG[i].toLowerCase(),
+    allLabel: 'Soirée 20h30–0h le ' + LONG[i].toLowerCase(),
     clearLabel: 'Effacer le ' + LONG[i].toLowerCase(),
     cells: ed.days[i].map((on, k) => ({
       style: cell(on), pressed: on ? 'true' : 'false', t: fmtH(SLOTS[k]), aria: LONG[i] + ' ' + fmtH(SLOTS[k]) + ' à ' + fmtH(SLOTS[k] + 0.5),
@@ -120,9 +120,15 @@ export default function Planning() {
   const ed = P.chars.find((c) => c.id === edit) || P.chars.find((c) => c.owner === P.user?.uid) || null;
   const ROLEC = { Templar: '#7FB2E5', Chanter: '#9BD39B', Cleric: '#9BD39B', DPS: '#EE9A78' };
 
+  // Clignotement calé sur l'horloge : toutes les cases manquantes restent synchronisées, même après une modif.
+  const sync = (-(performance.now() % 1600) / 1000).toFixed(3);
   const recap = DAYS.map((_, i) => {
     const d = raidDay(P.chars, i, mode);
-    const ref = d.ref;
+    // Créneau affiché : celui qui forme le plus de groupes ce jour-là (à égalité : le plus de monde, puis le plus proche de 21h).
+    const tot = (s) => s.n.Templar + s.n.Chanter + s.n.Cleric + s.n.DPS;
+    const ref = d.at.reduce((b, s) => (s.g > b.g || (s.g === b.g && (tot(s) > tot(b) || (tot(s) === tot(b) && Math.abs(s.t - 21) < Math.abs(b.t - 21)))) ? s : b), d.at[SLOTS.indexOf(21)]);
+    const at = fmtH(ref.t);
+    const empty = tot(ref) === 0;
     const need = (k, per) => Math.max(0, per * (ref.g + 1) - ref.n[k]);
     const miss = [['Templar', need('Templar', 1)], ['Chanter', need('Chanter', 1)], ['Cleric', need('Cleric', 1)], ['DPS', need('DPS', 2)]].filter((x) => x[1] > 0).map((x) => x[1] + ' ' + x[0]);
     const pip = (k, gi, idx) => {
@@ -130,7 +136,7 @@ export default function Planning() {
       const c = ROLEC[k];
       return {
         label: k === 'DPS' ? 'DPS' : k.slice(0, 3), title: (have ? '' : 'Manque : ') + k + ' groupe ' + (gi ? 'B' : 'A'),
-        style: 'flex: 1 1 0; min-width: 0; height: 26px; border-radius: 6px; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; ' + (have ? 'background: ' + c + '; color: #0E0E11; animation: pipin .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: ' + ((gi * 5 + idx + ['Templar', 'Chanter', 'Cleric', 'DPS'].indexOf(k)) * 0.05).toFixed(2) + 's' : 'background: transparent; color: ' + c + '; border: 1px dashed ' + c + '; animation: pipmiss 1.6s ease-in-out infinite')
+        style: 'flex: 1 1 0; min-width: 0; height: 26px; border-radius: 6px; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; ' + (have ? 'background: ' + c + '; color: #0E0E11; animation: pipin .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: ' + ((gi * 5 + idx + ['Templar', 'Chanter', 'Cleric', 'DPS'].indexOf(k)) * 0.05).toFixed(2) + 's' : 'background: transparent; color: ' + c + '; border: 1px dashed ' + c + '; animation: pipmiss 1.6s ease-in-out infinite; animation-delay: ' + sync + 's')
       };
     };
     const grp = (gi) => ({ name: 'Groupe ' + (gi ? 'B' : 'A'), pips: [pip('Templar', gi, 0), pip('Chanter', gi, 0), pip('Cleric', gi, 0), pip('DPS', gi, 0), pip('DPS', gi, 1)] });
@@ -139,7 +145,8 @@ export default function Planning() {
       day: LONG[i], date: DATES[i], groups: [grp(0), grp(1)],
       status: lvl === 2 ? '2 groupes complets' : lvl === 1 ? '1 groupe complet' : 'Incomplet',
       window: d.window,
-      missing: ref.g >= 2 ? 'Deux groupes prêts à 21h' : ref.g === 1 ? 'À 21h, pour un 2e groupe : ' + miss.join(', ') : 'À 21h, manque : ' + miss.join(', '),
+      groupsLabel: empty ? 'Groupes' : 'Groupes à ' + at + ' (meilleur créneau)',
+      missing: empty ? 'Personne de dispo ce jour pour le moment.' : ref.g >= 2 ? 'Deux groupes prêts à ' + at : ref.g === 1 ? 'À ' + at + ', pour un 2e groupe : ' + miss.join(', ') : 'À ' + at + ', manque : ' + miss.join(', '),
       bars: d.at.map((s) => ({ style: 'flex: 1 1 0; height: 12px; border-radius: 1px; background: ' + (s.g >= 2 ? '#4ADE80' : s.g === 1 ? '#A78BFA' : '#2C2C33') })),
       cardStyle: 'border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #17171B; border: 1px solid ' + (lvl === 2 ? '#3F9E62' : lvl === 1 ? '#6D5BB0' : '#2A2A31'),
       badgeStyle: 'align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; ' + (lvl === 2 ? 'background: #22392A; color: #9BD39B' : lvl === 1 ? 'background: #2E2545; color: #A78BFA' : 'background: #222228; color: #A1A1AA')

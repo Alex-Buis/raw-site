@@ -106,7 +106,7 @@ export default function ViewPlanning({ v }) {
             </div>
             {" "}
             <span style={{ fontSize: "12px", color: "#A1A1AA" }}>
-              Groupes à 21h
+              {r.groupsLabel}
             </span>
             {" "}
             {(r.groups || []).map((gp, gp_i) => (
@@ -407,7 +407,7 @@ export default function ViewPlanning({ v }) {
                       </button>
                       {" "}
                       <button type="button" onClick={g.all} aria-label={g.allLabel} style={{ minHeight: "36px", padding: "0 10px", borderRadius: "8px", border: "1px solid #3C3C45", background: "transparent", color: "#C4C4CC", fontSize: "12px", fontWeight: "600" }}>
-                        Soirée raid
+                        Soirée
                       </button>
                       {" "}
                       <button type="button" onClick={g.copy} aria-label={g.copyLabel} style={{ minHeight: "36px", padding: "0 10px", borderRadius: "8px", border: "1px solid #3C3C45", background: "transparent", color: "#C4C4CC", fontSize: "12px", fontWeight: "600" }}>
