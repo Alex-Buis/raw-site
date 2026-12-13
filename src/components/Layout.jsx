@@ -97,7 +97,7 @@ export default function Layout() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
             <NavLink className={nl} to="/" end>Accueil</NavLink>
             <NavLink className={nl} to="/actus">Actus</NavLink>
-            <NavLink className={nl} to="/galerie">Galerie</NavLink>
+            {/* Galerie masquée tant qu'elle n'a pas de vraies photos (page toujours accessible via /galerie). */}
             <NavLink className={nl} to="/membres">Membres</NavLink>
             <NavLink className={nl} to="/recrutement">Recrutement</NavLink>
           </div>

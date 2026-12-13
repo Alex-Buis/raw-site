@@ -48,3 +48,8 @@ export const fmtH = (h) => { const hh = Math.floor(h) % 24; return hh + 'h' + (h
 /** "0101…" <-> [false, true, …] */
 export const decode = (s) => SLOTS.map((_, k) => (s || '')[k] === '1');
 export const encode = (arr) => arr.map((v) => (v ? '1' : '0')).join('');
+
+/** En-têtes courts du tableau : « Mer 16 », « Jeu 17 »… */
+export function weekHeads(offset = 0, now = new Date()) {
+  return weekDates(offset, now).map((d, i) => LONG[i].slice(0, 3) + ' ' + d.split(' ')[0]);
+}

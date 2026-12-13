@@ -2,7 +2,7 @@ import { useState } from 'react';
 import View from '../views/PvP.view.jsx';
 import '../views/PvP.css';
 import { usePlanning } from '../lib/usePlanning.js';
-import { DAYS, LONG, SLOTS, fmtH, weekDates } from '../lib/week.js';
+import { DAYS, LONG, SLOTS, fmtH, weekDates, weekHeads } from '../lib/week.js';
 import { addHandler, buildGrid, buildRows, savedStyleOf, usePaint } from './Planning.jsx';
 
 const ACT = { abyss: { need: 5, name: 'Sortie Abysses', unit: 'groupe' }, bg: { need: 10, name: 'Champ de bataille 10v10', unit: 'équipe' } };
@@ -37,6 +37,7 @@ export default function PvP() {
     style: 'min-height: 44px; padding: 0 18px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; ' + (act === m ? 'background: #A78BFA; color: #0E0E11' : 'background: transparent; color: #E7E7EA')
   });
   const v = {
+    heads: weekHeads(),
     savedStyle: savedStyleOf(P.saved),
     acts: [actBtn('abyss', 'Abysses · groupes de 5'), actBtn('bg', 'Champ de bataille 10v10')], actName: a.name, actNeed: a.need, unit: a.unit,
     recap,

@@ -27,7 +27,7 @@ export default function ViewRecrutement({ v }) {
             Nos besoins
           </h2>
           {" "}
-          <div style={{ overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
+          <div style={{ position: "relative", overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
             {" "}
             <table className="t" style={{ width: "100%", background: "#17171B", fontSize: "15px" }}>
               <thead>

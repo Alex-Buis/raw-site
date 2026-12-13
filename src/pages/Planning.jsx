@@ -5,7 +5,7 @@ import { put, useWatch } from '../lib/db.js';
 import { isOfficer } from '../lib/auth.jsx';
 import { usePlanning } from '../lib/usePlanning.js';
 import { inMode, raidDay } from '../lib/planning.js';
-import { DAYS, LONG, SLOTS, fmtH, weekDates, weekStart } from '../lib/week.js';
+import { DAYS, LONG, SLOTS, fmtH, weekDates, weekStart, weekHeads } from '../lib/week.js';
 import { ROLE_COLORS, roleOf } from '../lib/classes.js';
 
 const MODE = { N: 'Normal', H: 'Hard', NH: 'Normal + Hard' };
@@ -151,6 +151,7 @@ export default function Planning() {
   const setNotify = (data) => { const { id, ...rest } = notify; return put('settings/raidNotify', { ...rest, ...data }); };
 
   const v = {
+    heads: weekHeads(),
     weekText: weekText(),
     savedStyle: savedStyleOf(P.saved),
     canNotify: officer,

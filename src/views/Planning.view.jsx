@@ -462,7 +462,7 @@ export default function ViewPlanning({ v }) {
         {" "}
       </div>
       {" "}
-      <div style={{ overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
+      <div style={{ position: "relative", overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
         {" "}
         <table className="t" style={{ width: "100%", minWidth: "1100px", background: "#17171B", fontSize: "15px" }}>
           <thead>
@@ -473,27 +473,7 @@ export default function ViewPlanning({ v }) {
               <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                 Rôle
               </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Mer 9
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Jeu 10
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Ven 11
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Sam 12
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Dim 13
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Lun 14
-              </th>
-              <th scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Mar 15
-              </th>
+              {v.heads.map((h) => (<th key={h} scope="col" style={{ width: "8%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</th>))}
               <th scope="col" style={{ width: "16%", textAlign: "left", padding: "12px 8px", borderBottom: "1px solid #2A2A31", color: "#A1A1AA", fontSize: "12px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                 <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
                   Actions

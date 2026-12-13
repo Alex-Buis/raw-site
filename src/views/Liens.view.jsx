@@ -196,7 +196,7 @@ export default function ViewLiens({ v }) {
         Les builds validés par nos joueurs pour chaque classe. Le référent répond aux questions sur Discord.
       </p>
       {" "}
-      <div style={{ overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
+      <div style={{ position: "relative", overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
         {" "}
         <table className="t" style={{ width: "100%", minWidth: "640px", background: "#17171B", fontSize: "15px" }}>
           <thead>

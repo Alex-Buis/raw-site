@@ -59,7 +59,7 @@ export default function ViewOfficiers({ v }) {
         {" "}
       </div>
       {" "}
-      <div style={{ overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
+      <div style={{ position: "relative", overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
         {" "}
         <table className="t" style={{ width: "100%", minWidth: "880px", background: "#17171B", fontSize: "15px" }}>
           <thead>
@@ -141,7 +141,7 @@ export default function ViewOfficiers({ v }) {
       </div>
       {" "}
       <span style={{ color: "#A1A1AA", fontSize: "14px" }}>
-        Passer une recrue en essai lance son mois d'essai. Quand elle est acceptée, elle apparaît sur la page Membres avec le rang Soldat.
+        Passer une recrue en essai lance son mois d'essai. Une fois acceptée, donne-lui le rôle AION sur Discord : elle pourra se connecter et apparaîtra sur la page Membres.
       </span>
       {" "}
     </section>
@@ -154,7 +154,7 @@ export default function ViewOfficiers({ v }) {
         </h2>
         {" "}
         <span style={{ color: "#A1A1AA", fontSize: "14px" }}>
-          Effectif = membres inscrits sur le site avec cette classe. Change l'objectif dans le tableau : l'accueil et la page Recrutement suivent.
+          Effectif = persos de la Légion dans cette classe (rerolls compris). Change l'objectif dans le tableau : l'accueil et la page Recrutement suivent.
         </span>
         {" "}
       </div>
@@ -178,7 +178,7 @@ export default function ViewOfficiers({ v }) {
         {" "}
       </div>
       {" "}
-      <div style={{ overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
+      <div style={{ position: "relative", overflowX: "auto", border: "1px solid #2A2A31", borderRadius: "14px" }}>
         {" "}
         <table className="t" style={{ width: "100%", minWidth: "720px", background: "#17171B", fontSize: "15px" }}>
           <thead>

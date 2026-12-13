@@ -102,7 +102,7 @@ export default function ViewConnexion({ v }) {
             Commandant
           </strong>
           <div style={{ color: "#C4C4CC", fontSize: "15px" }}>
-            En plus : gérer les rôles, importer l'ancien planning, sauvegardes et suppression de comptes.
+            En plus : importer la liste de Légion, télécharger et restaurer les sauvegardes.
           </div>
         </div>
         {" "}
