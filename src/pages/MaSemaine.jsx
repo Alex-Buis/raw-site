@@ -93,7 +93,7 @@ export default function MaSemaine() {
     avatarStyle: 'width: 72px; height: 72px; border-radius: 999px; background: ' + rc[0] + '; border: 2px solid ' + rc[1] + '; color: ' + rc[1] + '; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px',
     sub: [me.cls, me.rank || user.shown || user.rank, me.ilvl ? "niveau d'objet " + me.ilvl : null, 'semaine du ' + s.getUTCDate() + ' au ' + e.getUTCDate() + ' ' + MONTHS[e.getUTCMonth()]].filter(Boolean).join(' · '),
     party: party.join(' '),
-    missing: mine.length === 0 ? 'Ajoute ton personnage sur le planning' : todo.length ? 'Il te reste ' + todo.map((i) => LONG[i].toLowerCase() + ' ' + DATES[i].split(' ')[0]).join(', ') + ' à remplir' : '',
+    missing: mine.length === 0 ? 'Ajoute ton perso dans Mon profil (clic sur ton pseudo)' : todo.length ? 'Il te reste ' + todo.map((i) => LONG[i].toLowerCase() + ' ' + DATES[i].split(' ')[0]).join(', ') + ' à remplir' : '',
     doneText: absent.length ? "C'est noté : absent·e " + absent.map((i) => LONG[i].toLowerCase()).join(', ') + '. Ton planning est complet pour la semaine.' : 'Ton planning est complet pour la semaine. Merci !',
     absent: () => put('planning/' + w + '/absent/' + user.uid, { owner: user.uid, days: [...new Set([...absent, ...todo])] }),
     stats: [

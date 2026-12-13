@@ -244,75 +244,7 @@ export default function ViewPlanning({ v }) {
     </section>
     <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "24px" }}>
       {" "}
-      <form onSubmit={v.add} style={{ background: "#17171B", border: "1px solid #2A2A31", borderRadius: "14px", padding: "20px", display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-end" }}>
-        {" "}
-        <h2 style={{ margin: "0", fontSize: "18px", flex: "1 1 100%" }}>
-          Ajouter un personnage
-        </h2>
-        {" "}
-        <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "600", color: "#C4C4CC", flex: "1 1 150px" }}>
-          Nom
-          <input name="pname" required placeholder="Ex. Ysolde" style={{ minHeight: "44px", boxSizing: "border-box", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", background: "#0E0E11", color: "#E7E7EA", fontSize: "15px", fontWeight: "400" }} />
-        </label>
-        {" "}
-        <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "600", color: "#C4C4CC", flex: "1 1 150px" }}>
-          Classe
-          <select name="pcls" style={{ minHeight: "44px", boxSizing: "border-box", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", background: "#0E0E11", color: "#E7E7EA", fontSize: "15px", fontWeight: "400" }}>
-            <option>
-              Templar
-            </option>
-            <option>
-              Chanter
-            </option>
-            <option>
-              Cleric
-            </option>
-            <option>
-              Gladiator
-            </option>
-            <option>
-              Assassin
-            </option>
-            <option>
-              Ranger
-            </option>
-            <option>
-              Sorcerer
-            </option>
-            <option>
-              Spiritmaster
-            </option>
-            <option>
-              Brawler
-            </option>
-          </select>
-        </label>
-        {" "}
-        <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "600", color: "#C4C4CC", flex: "1 1 150px" }}>
-          CP
-          <input name="pcp" inputMode="numeric" placeholder="Ex. 48 000" style={{ minHeight: "44px", boxSizing: "border-box", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", background: "#0E0E11", color: "#E7E7EA", fontSize: "15px", fontWeight: "400" }} />
-        </label>
-        {" "}
-        <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "600", color: "#C4C4CC", flex: "1 1 150px" }}>
-          Mode
-          <select name="pmode" style={{ minHeight: "44px", boxSizing: "border-box", padding: "0 12px", borderRadius: "8px", border: "1px solid #3C3C45", background: "#0E0E11", color: "#E7E7EA", fontSize: "15px", fontWeight: "400" }}>
-            <option value="NH">
-              Normal + Hard
-            </option>
-            <option value="N">
-              Normal
-            </option>
-            <option value="H">
-              Hard
-            </option>
-          </select>
-        </label>
-        {" "}
-        <button type="submit" style={{ minHeight: "44px", padding: "0 22px", border: "none", borderRadius: "10px", background: "#A78BFA", color: "#0E0E11", fontWeight: "700", fontSize: "15px" }}>
-          Ajouter
-        </button>
-        {" "}
-      </form>
+      {/* L'ajout de perso se fait maintenant dans Mon profil. */}
       {" "}
     </section>
     <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "24px" }}>

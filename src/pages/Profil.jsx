@@ -1,7 +1,7 @@
 // Mon profil : mes persos (CP, mode) et ma fiche sur la page Membres. On y arrive en cliquant sur son pseudo en haut.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { put, useWatch } from '../lib/db.js';
+import { add, put, useWatch } from '../lib/db.js';
 import { useAuth } from '../lib/auth.jsx';
 import { CLASS_NAMES } from '../lib/classes.js';
 import { Area, Btn, Field, Input, S, Select } from '../components/ui.jsx';
@@ -60,6 +60,28 @@ function MyChars({ chars }) {
   );
 }
 
+function AddChar({ uid }) {
+  const [ok, setOk] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget, el = form.elements;
+    const name = el.pname.value.trim().slice(0, 24);
+    if (!name) return;
+    await add('chars', { owner: uid, name, cls: el.pcls.value, cp: el.pcp.value.trim().slice(0, 10) || '—', mode: el.pmode.value, created: Date.now() });
+    form.reset(); setOk(true); setTimeout(() => setOk(false), 2000);
+  };
+  return (
+    <form onSubmit={submit} style={{ ...S.card, flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+      <h2 style={{ margin: 0, fontSize: 20, flex: '1 1 100%' }}>Ajouter un personnage</h2>
+      <Field label="Nom" style={{ flex: '1 1 180px' }}><Input name="pname" required maxLength={24} placeholder="Nom en jeu" /></Field>
+      <Field label="Classe" style={{ flex: '0 1 170px' }}><Select name="pcls">{CLASS_NAMES.map((c) => <option key={c}>{c}</option>)}</Select></Field>
+      <Field label="CP" style={{ flex: '0 1 130px' }}><Input name="pcp" maxLength={10} placeholder="Ex. 48 200" /></Field>
+      <Field label="Mode" style={{ flex: '0 1 200px' }}><Select name="pmode" defaultValue="NH"><option value="N">Normal</option><option value="H">Hard</option><option value="NH">Normal + Hard</option><option value="0">Aucun (hors raid)</option></Select></Field>
+      <Btn type="submit" style={ok ? { background: '#4ADE80', color: '#0E0E11', minWidth: 140 } : { minWidth: 140 }}>{ok ? '✓ Ajouté' : 'Ajouter'}</Btn>
+    </form>
+  );
+}
+
 export default function Profil() {
   const { user } = useAuth();
   const members = useWatch('members') || [];
@@ -70,7 +92,8 @@ export default function Profil() {
       <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: '#4ADE80' }}>Espace membres</p>
       <h1 style={{ margin: 0, fontFamily: 'Chakra Petch, sans-serif', fontSize: 'clamp(32px, 6vw, 48px)' }}>Mon profil</h1>
       <p style={{ margin: 0, color: '#C4C4CC' }}>{user.name} · {user.shown || user.rank}. Tes dispos de la semaine se remplissent dans <Link to="/planning" style={{ color: '#C4B5FD' }}>Planning raid</Link>.</p>
-      {chars.length ? <MyChars chars={chars} /> : <div style={S.card}>Tu n'as pas encore de perso. Va sur <Link to="/planning" style={{ color: '#C4B5FD' }}>Planning raid</Link> et clique « C'est moi » sur les tiens.</div>}
+      {chars.length ? <MyChars chars={chars} /> : <div style={S.card}>Tu n'as pas encore de perso : clique « C'est moi » sur les tiens dans <Link to="/planning" style={{ color: '#C4B5FD' }}>Planning raid</Link>, ou ajoute-les ci-dessous.</div>}
+      <AddChar uid={user.uid} />
       <Profile uid={user.uid} me={me} />
     </div>
   );
