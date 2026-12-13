@@ -1,7 +1,6 @@
 // Généré depuis la maquette (Liens.dc.html) puis adapté à la main.
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
-import { DISCORD_INVITE } from '../lib/site.js';
 
 export default function ViewLiens({ v }) {
   return (
@@ -19,35 +18,6 @@ export default function ViewLiens({ v }) {
       <p style={{ margin: "0", color: "#C4C4CC" }}>
         Tout ce qu'il faut pour préparer son perso, au même endroit. Les officiers tiennent la liste à jour.
       </p>
-      {" "}
-    </section>
-    <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "16px 24px" }}>
-      {" "}
-      <div style={{ background: "#17171B", border: "1px solid #3B3157", borderRadius: "16px", padding: "20px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "space-between" }}>
-        {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: "0" }}>
-          <span style={{ fontSize: "12px", fontWeight: "700", color: "#C4B5FD", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            Discord RAW
-          </span>
-          <span style={{ fontSize: "18px", fontWeight: "700" }}>
-            Le QG de la guilde : annonces, rappels raid, sondages
-          </span>
-          <span style={{ fontSize: "14px", color: "#A1A1AA" }}>
-            Salons utiles : #annonces · #raid-planning · #pvp · #builds
-          </span>
-        </div>
-        {" "}
-        {DISCORD_INVITE ? (
-          <a href={DISCORD_INVITE} target="_blank" rel="noopener" style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", padding: "0 20px", borderRadius: "10px", background: "#A78BFA", color: "#0E0E11", fontWeight: "700", textDecoration: "none" }}>
-            Rejoindre le Discord ↗
-          </a>
-        ) : (
-          <span style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", padding: "0 20px", borderRadius: "10px", border: "1px solid #3C3C45", color: "#C4C4CC", fontWeight: "600" }}>
-            Invitation Discord : demande-la à un officier
-          </span>
-        )}
-        {" "}
-      </div>
       {" "}
     </section>
     <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "16px 24px" }}>
