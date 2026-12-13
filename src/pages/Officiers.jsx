@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import View from '../views/Officiers.view.jsx';
 import { add, put, remove, useWatch, watch } from '../lib/db.js';
-import { RANKS, useAuth } from '../lib/auth.jsx';
+import { RANKS, idToken, useAuth } from '../lib/auth.jsx';
 import { CLASSES, CLASS_NAMES, DEFAULT_TARGETS } from '../lib/classes.js';
 import { frDateIso, sortByDateDesc } from '../lib/format.js';
 import { weekId } from '../lib/week.js';
@@ -34,6 +34,7 @@ export function findChars(json) {
 
 function Tools({ commander, chars }) {
   const [msg, setMsg] = useState('');
+  const sync = useWatch('settings/cpSync');
   const [found, setFound] = useState(null);
   const importRef = useRef(null);
   const restoreRef = useRef(null);
@@ -82,6 +83,12 @@ function Tools({ commander, chars }) {
           <button type="button" style={btn} disabled={!commander} onClick={() => importRef.current.click()}>Choisir le fichier d'export</button>
         )}
         <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={async (e) => { try { setFound(findChars(await read(e.target.files[0]))); } catch { setMsg('Fichier illisible : il faut un export JSON.'); } e.target.value = ''; }} />
+      </div>
+      <div style={box}>
+        <h2 style={{ margin: 0, fontSize: 20 }}>CP et niveau d'objet automatiques</h2>
+        <p style={{ margin: 0, color: '#C4C4CC' }}>Chaque nuit, le site lit le CP et le niveau d'objet de chaque perso (serveur Odar) sur l'API officielle de NCSOFT, comme shugo.gg. Si ça échoue, les dernières valeurs restent et chacun peut toujours corriger à la main dans son profil.</p>
+        <p style={{ margin: 0, color: '#8E8E98', fontSize: 14 }}>{sync && sync.at ? 'Dernière mise à jour : ' + new Date(sync.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + ' · ' + sync.ok + ' persos à jour' + (sync.missing ? ', ' + sync.missing + ' introuvables' : '') + (sync.failed ? ', ' + sync.failed + ' en échec' : '') : 'Pas encore lancée.'}</p>
+        <div><button type="button" style={btn} onClick={async () => { setMsg('Mise à jour des CP en cours (environ 30 s)…'); try { const r = await fetch('/api/cp-sync', { method: 'POST', headers: { Authorization: 'Bearer ' + (await idToken()) } }); const j = await r.json().catch(() => ({})); setMsg(r.ok ? j.ok + ' persos mis à jour' + (j.missing ? ', ' + j.missing + ' introuvables sur Odar' : '') + (j.failed ? ', ' + j.failed + ' en échec' : '') + '.' : 'L’API officielle ne répond pas : les CP actuels sont gardés.'); } catch { setMsg('L’API officielle ne répond pas : les CP actuels sont gardés.'); } }}>Mettre à jour maintenant</button></div>
       </div>
       <div style={box}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}><h2 style={{ margin: 0, fontSize: 20 }}>Sauvegardes</h2>{badge}</div>
