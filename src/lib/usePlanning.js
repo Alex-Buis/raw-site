@@ -18,7 +18,8 @@ export function usePlanning(kind) {
   const chars = useMemo(() => {
     const merged = mergeChars(charDocs || [], weekDocs || []);
     return merged.map((c) => (local[c.id] ? { ...c, days: local[c.id] } : c))
-      .sort((a, b) => (a.owner === user?.uid ? -1 : 0) - (b.owner === user?.uid ? -1 : 0) || a.name.localeCompare(b.name));
+      // Mes persos d'abord, puis les persos réclamés, puis ceux encore à réclamer (« C'est moi »), par ordre alphabétique.
+      .sort((a, b) => rankOf(a, user) - rankOf(b, user) || a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
   }, [charDocs, weekDocs, local, user]);
 
   const canEdit = useCallback((c) => !!user && (isOfficer(user) || c.owner === user.uid), [user]);
@@ -67,3 +68,5 @@ export function usePlanning(kind) {
 
   return { loading: charDocs === undefined || weekDocs === undefined, chars, user, canEdit, setSlots, setDays, addChar, removeChar, updateChar, saved, week: w };
 }
+
+const rankOf = (c, user) => (user && c.owner === user.uid ? 0 : c.owner === 'import' ? 2 : 1);
