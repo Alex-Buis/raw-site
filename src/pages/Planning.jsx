@@ -36,13 +36,20 @@ export function buildGrid(P, ed, paint, setPaint) {
   const DATES = weekDates();
   const cell = (on) => 'flex: 1 1 0; min-width: 22px; height: 38px; border: none; border-radius: 4px; padding: 0; ' + (on ? 'background: #A78BFA' : 'background: #222228');
   if (!ed) return [];
-  return DAYS.map((_, i) => ({
+  const btn = (on) => ({ minHeight: '36px', padding: '0 10px', borderRadius: '8px', border: '1px solid ' + (on ? '#A78BFA' : '#3C3C45'), background: on ? '#261F3D' : 'transparent', color: on ? '#E9E3FF' : '#C4C4CC', fontSize: '12px', fontWeight: '600' });
+  return DAYS.map((_, i) => {
+    const span = (a, b) => [SLOTS.indexOf(a), SLOTS.indexOf(b)];
+    const isOn = ([a, b]) => ed.days[i].slice(a, b + 1).every(Boolean);
+    const toggle = (r) => () => P.setSlots(ed.id, i, r[0], r[1], !isOn(r));
+    const AM = span(9, 11.5), PM = span(14, 17.5), EV = span(20.5, 23.5);
+    return {
     day: LONG[i], date: DATES[i],
     summary: ranges(ed.days[i]).join(', ') || 'Absent',
-    all: () => P.setSlots(ed.id, i, SLOTS.indexOf(20.5), SLOTS.indexOf(23.5), true),
+    all: toggle(EV), allOn: isOn(EV) ? 'true' : 'false', allStyle: btn(isOn(EV)),
+    amOn: isOn(AM) ? 'true' : 'false', amStyle: btn(isOn(AM)), pmOn: isOn(PM) ? 'true' : 'false', pmStyle: btn(isOn(PM)),
     clear: () => P.setSlots(ed.id, i, 0, SLOTS.length - 1, false),
-    am: () => P.setSlots(ed.id, i, SLOTS.indexOf(9), SLOTS.indexOf(11.5), true),
-    pm: () => P.setSlots(ed.id, i, SLOTS.indexOf(14), SLOTS.indexOf(17.5), true),
+    am: toggle(AM),
+    pm: toggle(PM),
     amLabel: 'Matin 9h–12h le ' + LONG[i].toLowerCase(),
     pmLabel: 'Après-midi 14h–18h le ' + LONG[i].toLowerCase(),
     copy: () => { const src = ed.days[i].slice(); P.setDays(ed.id, ed.days.map(() => src.slice())); },
@@ -55,7 +62,8 @@ export function buildGrid(P, ed, paint, setPaint) {
       enter: () => { if (paint !== null) P.setSlots(ed.id, i, k, k, paint); },
       key: (e) => { if (e.detail === 0) P.setSlots(ed.id, i, k, k, !on); }
     }))
-  }));
+    };
+  });
 }
 
 export function buildRows(P, ed, setEdit, dim) {

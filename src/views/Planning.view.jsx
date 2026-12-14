@@ -330,15 +330,15 @@ export default function ViewPlanning({ v }) {
                     </span>
                     <span className="gdaybtns" style={{ display: "contents" }}>
                       {" "}
-                      <button type="button" onClick={g.am} aria-label={g.amLabel} style={{ minHeight: "36px", padding: "0 10px", borderRadius: "8px", border: "1px solid #3C3C45", background: "transparent", color: "#C4C4CC", fontSize: "12px", fontWeight: "600" }}>
+                      <button type="button" onClick={g.am} aria-label={g.amLabel} aria-pressed={g.amOn} style={g.amStyle}>
                         Matin
                       </button>
                       {" "}
-                      <button type="button" onClick={g.pm} aria-label={g.pmLabel} style={{ minHeight: "36px", padding: "0 10px", borderRadius: "8px", border: "1px solid #3C3C45", background: "transparent", color: "#C4C4CC", fontSize: "12px", fontWeight: "600" }}>
+                      <button type="button" onClick={g.pm} aria-label={g.pmLabel} aria-pressed={g.pmOn} style={g.pmStyle}>
                         Après-midi
                       </button>
                       {" "}
-                      <button type="button" onClick={g.all} aria-label={g.allLabel} style={{ minHeight: "36px", padding: "0 10px", borderRadius: "8px", border: "1px solid #3C3C45", background: "transparent", color: "#C4C4CC", fontSize: "12px", fontWeight: "600" }}>
+                      <button type="button" onClick={g.all} aria-label={g.allLabel} aria-pressed={g.allOn} style={g.allStyle}>
                         Soirée
                       </button>
                       {" "}
